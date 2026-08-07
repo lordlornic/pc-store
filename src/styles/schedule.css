@@ -1,0 +1,95 @@
+/* ترتيب المربع من الداخل */
+.day-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.date-right {
+    display: flex;
+    flex-direction: column;
+}
+
+/* تنسيق جهة اليسار (العرض واسم اليوم) */
+.day-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* لأن الاتجاه RTL، هذا يخليها يسار المربع */
+    gap: 6px;
+}
+
+.inner-day-name {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.offer-badge {
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 8px;
+    animation: pulse 2s infinite;
+}
+
+/* ختم "محجوز" بمنتصف المربع (أفخم بكثير) */
+.full-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 2px solid rgba(239, 68, 68, 0.4);
+    pointer-events: none;
+    letter-spacing: 1px;
+}
+
+/* باقي التنسيقات ثابتة كما هي */
+.schedule-page { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.schedule-header { text-align: center; margin-bottom: 30px; }
+.schedule-header h1 { font-size: 28px; color: var(--gold); display: flex; justify-content: center; align-items: center; gap: 12px; }
+.schedule-header p { color: var(--text-light); margin-top: 5px; font-size: 14px; }
+.calendar-container { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 25px; box-shadow: var(--shadow); }
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.calendar-controls h2 { font-size: 22px; color: var(--text); }
+.month-btn { background: var(--bg); border: 1px solid var(--border); padding: 8px 16px; border-radius: 10px; color: var(--text); font-weight: bold; font-size: 13px; transition: 0.3s; }
+.month-btn:hover { background: var(--gold); color: #fff; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.calendar-day { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; min-height: 120px; padding: 12px; position: relative; display: flex; flex-direction: column; transition: all 0.2s ease; overflow: hidden; }
+.calendar-day.empty { background: transparent; border: none; }
+.calendar-day.available:hover { border-color: var(--gold); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+.calendar-day.full { background: rgba(128, 128, 128, 0.05); opacity: 0.7; }
+.calendar-day.past { opacity: 0.4; background: var(--bg); }
+.calendar-day.has-offer { border-color: var(--gold); background: rgba(201, 162, 39, 0.05); }
+.day-number { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1; }
+.hijri-date { font-size: 10px; color: var(--gold); margin-top: 4px; font-weight: bold; }
+.day-card-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.bookings-progress { background: var(--border); border-radius: 6px; height: 4px; position: relative; margin-top: 15px; }
+.progress-bar { background: var(--gold); height: 100%; border-radius: 6px; }
+.progress-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-light); margin-top: 4px; font-weight: bold; }
+.in-card-btn { width: 100%; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s; border: none; }
+.quick-book { background: rgba(201, 162, 39, 0.15); color: var(--gold); }
+.quick-book:hover { background: var(--gold); color: #fff; }
+.normal-book { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+.normal-book:hover { border-color: var(--gold); color: var(--gold); }
+.day-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 2000; will-change: opacity; }
+.day-modal { background: var(--card); width: 100%; max-width: 450px; border-radius: 20px; padding: 25px; position: relative; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform, opacity; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.close-modal-btn { position: absolute; top: 15px; left: 15px; font-size: 22px; color: var(--text-light); background: none; border: none; cursor: pointer; }
+.day-modal h3 { font-size: 20px; color: var(--text); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; display: flex; align-items: baseline; gap: 8px;}
+.modal-hijri { font-size: 14px; color: var(--gold); font-weight: normal; }
+.modal-content-details { display: flex; flex-direction: column; gap: 12px; }
+.detail-card { padding: 12px; border-radius: 10px; display: flex; gap: 10px; font-size: 13px; line-height: 1.5; }
+.offer-card { background: rgba(201, 162, 39, 0.1); color: var(--gold); border: 1px solid var(--gold); }
+.urgent-card { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; }
+.info-card { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.booking-status { text-align: center; margin-top: 10px; font-size: 14px; color: var(--text); }
+.book-now-btn { width: 100%; margin-top: 20px; background: var(--gold); color: #fff; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
+.book-now-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3); }

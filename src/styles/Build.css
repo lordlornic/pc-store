@@ -1,0 +1,283 @@
+/* إعدادات المتغيرات للثيمات (Themes) */
+:root {
+  /* الافتراضي (الثيم الأسود): رموز بنفسجية لامعة */
+  --bg-main: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --text-main: #ffffff;
+  --text-sub: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  --icon-color: #a855f7; /* بنفسجي */
+  --icon-glow: 0 0 12px rgba(168, 85, 247, 0.7);
+  --wave-color: rgba(168, 85, 247, 0.15);
+}
+
+/* إذا كان الثيم أبيض (Light Theme) يتفعل هذا: رموز ذهبية لامعة */
+body.light-theme, .light-theme {
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --border-color: rgba(0, 0, 0, 0.1);
+  
+  --icon-color: #eab308; /* ذهبي */
+  --icon-glow: 0 0 12px rgba(234, 179, 8, 0.7);
+  --wave-color: rgba(234, 179, 8, 0.15);
+}
+
+/* الحاوي الرئيسي مع الزخارف */
+.build-page-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* الزخارف الجانبية المتعرجة (Wavy lines) */
+.side-decoration {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 150px;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* رسم تعرج متصل (SVG Pattern) بخطوط ملونة حسب الثيم */
+.right-wave {
+  right: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M80,0 C20,50 120,150 80,200' fill='none' stroke='var(--wave-color)' stroke-width='3'/%3E%3C/svg%3E");
+  background-size: 100px 200px;
+  background-repeat: repeat-y;
+}
+
+.left-wave {
+  left: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,0 C80,50 -20,150 20,200' fill='none' stroke='var(--wave-color)' stroke-width='3'/%3E%3C/svg%3E");
+  background-size: 100px 200px;
+  background-repeat: repeat-y;
+}
+
+.build-page-container {
+  width: 100%;
+  max-width: 1400px; /* كبرنا العرض عشان تغطي الصفحة بشكل أعرض */
+  margin: 40px auto;
+  padding: 20px 40px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--text-main);
+  position: relative;
+  z-index: 2;
+}
+
+.build-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.build-header h2 {
+  font-size: 38px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.build-header p {
+  font-size: 16px;
+  color: var(--text-sub);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* الخانات: خليناها عمودين بس، وكل بطاقة عريضة (صورة ونص جنب بعض) */
+.build-main-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-bottom: 70px;
+}
+
+.build-feature-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row; /* الصورة يمين والتفاصيل يسار */
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(10px);
+  min-height: 220px;
+}
+
+.build-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  border-color: var(--icon-color);
+}
+
+.card-image {
+  flex: 0 0 40%;
+  height: 100%;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-content h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: var(--text-main);
+}
+
+.service-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.service-details li {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* الرموز اللامعة (ذهبي للأبيض، بنفسجي للأسود) */
+.theme-icon {
+  color: var(--icon-color);
+  text-shadow: var(--icon-glow);
+  font-size: 16px;
+}
+
+.book-btn {
+  width: 100%;
+  background: var(--text-main);
+  color: var(--bg-main);
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  margin-top: auto;
+}
+
+.book-btn:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+/* قسم الأكثر طلباً */
+.bestsellers-section {
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 35px;
+  color: var(--text-main);
+  text-shadow: var(--icon-glow);
+}
+
+.bestsellers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.bestseller-box {
+  border: 1px solid var(--icon-color);
+  border-radius: 20px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.bestseller-box:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--icon-glow);
+}
+
+.badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.box-info h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.box-info p {
+  font-size: 15px;
+  color: var(--text-sub);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.book-btn.outline {
+  background: transparent;
+  border: 2px solid var(--icon-color);
+  color: var(--icon-color);
+}
+
+.book-btn.outline:hover {
+  background: var(--icon-color);
+  color: var(--bg-main);
+  box-shadow: var(--icon-glow);
+}
+
+/* التجاوب مع الشاشات */
+@media (max-width: 1024px) {
+  .build-feature-card {
+    flex-direction: column; /* ترجع الصورة فوق والنص تحت بالشاشات الأصغر */
+  }
+  .card-image {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .build-main-grid,
+  .bestsellers-grid {
+    grid-template-columns: 1fr;
+  }
+  .side-decoration {
+    display: none; /* إخفاء الزخارف في الجوال عشان المساحة */
+  }
+}

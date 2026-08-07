@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* الثيم الفاتح (خلفية هادئة مع Amber برتقالي ساطع وجذاب) */
+  --bg: #fffbf7;
+  --card: #ffffff;
+  --text: #1e1b18;
+  --text-light: #78716c;
+  --gold: #d97706;        /* Amber لامع */
+  --gold-hover: #b45309;  
+  --border: #f2e8dc;
+  --shadow: 0 4px 20px rgba(217, 119, 6, 0.08);
+}
+
+/* الوضع الداكن (خلفية فخمة مع أزرق ملكي يلمع) */
+body.dark {
+  --bg: #07090e;
+  --card: #0f172a;
+  --text: #f3f4f6;
+  --text-light: #94a3b8;
+  --gold: #2563eb;        /* أزرق ملكي يلمع */
+  --gold-hover: #1d4ed8;
+  --border: #1e293b;
+  --shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

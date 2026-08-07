@@ -1,0 +1,136 @@
+.admin-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.admin-header h2 {
+    color: var(--gold);
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-header p {
+    color: var(--text);
+    opacity: 0.7;
+}
+
+.admin-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-card h3 {
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.admin-form input,
+.admin-form select {
+    height: 45px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 15px;
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+}
+
+.admin-form input:focus,
+.admin-form select:focus {
+    border-color: var(--gold);
+}
+
+.add-btn {
+    grid-column: span 2;
+    height: 45px;
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    opacity: 0.9;
+}
+
+.admin-products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.prod-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.prod-name {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.prod-price {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: rgba(255, 0, 0, 0.1);
+    color: #ff4d4d;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 0, 0, 0.2);
+}
