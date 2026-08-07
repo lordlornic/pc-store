@@ -12,6 +12,7 @@ import "./styles/products.css";
 import "./styles/cart.css";
 import "./styles/footer.css";
 import "./styles/sidebar.css";
+import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
