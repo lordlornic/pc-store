@@ -1,3 +1,4 @@
+```jsx
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -5,13 +6,8 @@ import { BrowserRouter } from "react-router-dom";
 import { CartProvider } from "./context/CartContext";
 import App from "./App.jsx";
 
+import "./styles/variables.css";
 import "./styles/global.css";
-import "./styles/header.css";
-import "./styles/hero.css";
-import "./styles/products.css";
-import "./styles/cart.css";
-import "./styles/footer.css";
-import "./styles/sidebar.css";
 import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")).render(
@@ -23,3 +19,4 @@ createRoot(document.getElementById("root")).render(
     </CartProvider>
   </StrictMode>
 );
+```
