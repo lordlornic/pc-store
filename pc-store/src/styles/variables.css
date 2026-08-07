@@ -1,0 +1,26 @@
+:root{
+
+  --gold:#C9A227;
+  --gold-hover:#b8931f;
+
+  --black:#121212;
+
+  --white:#ffffff;
+
+  --background:#f7f7f7;
+
+  --border:#ececec;
+
+  --text:#222222;
+
+  --gray:#777777;
+
+  --shadow:0 10px 35px rgba(0,0,0,.06);
+
+  --radius:18px;
+
+  --transition:.25s ease;
+
+  --container:1280px;
+
+}
