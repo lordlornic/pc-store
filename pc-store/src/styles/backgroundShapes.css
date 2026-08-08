@@ -1,0 +1,371 @@
+/* =========================================================
+   Background Shapes
+   طبقة جمالية خلف محتوى الصفحة فقط
+   ========================================================= */
+
+.background-shapes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  overflow: hidden;
+
+  z-index: 0;
+}
+
+/* نخلي محتوى الصفحة فوق الأشكال */
+.home-main-wrapper,
+.home-main-wrapper > * {
+  position: relative;
+}
+
+.home-main-wrapper > * {
+  z-index: 1;
+}
+
+/* =========================================================
+   الشكل نفسه
+   ========================================================= */
+
+.background-shape {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0.22;
+
+  pointer-events: none;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* الأيقونة نفسها فقط
+   لا يوجد خلفية أو مربع */
+.background-shape svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke-width: 1.4;
+
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* =========================================================
+   الثيم الفاتح
+   ========================================================= */
+
+:root:not(.dark) .background-shape {
+  color: rgba(170, 125, 65, 0.55);
+}
+
+:root:not(.dark) .background-shape svg {
+  stroke: currentColor;
+}
+
+/* =========================================================
+   الثيم الداكن
+   ========================================================= */
+
+.dark .background-shape,
+[data-theme="dark"] .background-shape {
+  color: rgba(80, 150, 255, 0.45);
+}
+
+.dark .background-shape svg,
+[data-theme="dark"] .background-shape svg {
+  stroke: currentColor;
+}
+
+/* =========================================================
+   توزيع Home
+   صغير جدًا وموجود على الأطراف
+   ========================================================= */
+
+.background-shapes-home .shape-1 {
+  top: 4%;
+  left: 3%;
+  transform: rotate(-18deg);
+}
+
+.background-shapes-home .shape-2 {
+  top: 7%;
+  right: 6%;
+  transform: rotate(15deg);
+}
+
+.background-shapes-home .shape-3 {
+  top: 16%;
+  left: 9%;
+  transform: rotate(22deg);
+}
+
+.background-shapes-home .shape-4 {
+  top: 19%;
+  right: 3%;
+  transform: rotate(-12deg);
+}
+
+.background-shapes-home .shape-5 {
+  top: 28%;
+  left: 2%;
+  transform: rotate(8deg);
+}
+
+.background-shapes-home .shape-6 {
+  top: 32%;
+  right: 8%;
+  transform: rotate(-20deg);
+}
+
+.background-shapes-home .shape-7 {
+  top: 43%;
+  left: 5%;
+  transform: rotate(14deg);
+}
+
+.background-shapes-home .shape-8 {
+  top: 46%;
+  right: 3%;
+  transform: rotate(-15deg);
+}
+
+.background-shapes-home .shape-9 {
+  top: 58%;
+  left: 2%;
+  transform: rotate(-8deg);
+}
+
+.background-shapes-home .shape-10 {
+  top: 62%;
+  right: 7%;
+  transform: rotate(18deg);
+}
+
+.background-shapes-home .shape-11 {
+  top: 73%;
+  left: 6%;
+  transform: rotate(-22deg);
+}
+
+/* =========================================================
+   حركات خفيفة جدًا
+   ========================================================= */
+
+.background-shapes-home .shape-1,
+.background-shapes-home .shape-5,
+.background-shapes-home .shape-9 {
+  animation: bgFloat1 7s ease-in-out infinite;
+}
+
+.background-shapes-home .shape-2,
+.background-shapes-home .shape-6,
+.background-shapes-home .shape-10 {
+  animation: bgFloat2 9s ease-in-out infinite;
+}
+
+.background-shapes-home .shape-3,
+.background-shapes-home .shape-7,
+.background-shapes-home .shape-11 {
+  animation: bgFloat3 8s ease-in-out infinite;
+}
+
+.background-shapes-home .shape-4,
+.background-shapes-home .shape-8 {
+  animation: bgFloat2 10s ease-in-out infinite;
+}
+
+@keyframes bgFloat1 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-18deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(-10deg);
+  }
+}
+
+@keyframes bgFloat2 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+
+  50% {
+    transform: translateY(6px) rotate(18deg);
+  }
+}
+
+@keyframes bgFloat3 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* =========================================================
+   الصيانة
+   ========================================================= */
+
+.background-shapes-maintenance .shape-1 {
+  top: 5%;
+  left: 3%;
+}
+
+.background-shapes-maintenance .shape-2 {
+  top: 9%;
+  right: 4%;
+}
+
+.background-shapes-maintenance .shape-3 {
+  top: 20%;
+  left: 7%;
+}
+
+.background-shapes-maintenance .shape-4 {
+  top: 26%;
+  right: 2%;
+}
+
+.background-shapes-maintenance .shape-5 {
+  top: 39%;
+  left: 3%;
+}
+
+.background-shapes-maintenance .shape-6 {
+  top: 48%;
+  right: 5%;
+}
+
+.background-shapes-maintenance .shape-7 {
+  top: 63%;
+  left: 5%;
+}
+
+.background-shapes-maintenance .shape-8 {
+  top: 76%;
+  right: 3%;
+}
+
+/* =========================================================
+   الاستشارة
+   ========================================================= */
+
+.background-shapes-consultation .shape-1 {
+  top: 5%;
+  left: 4%;
+}
+
+.background-shapes-consultation .shape-2 {
+  top: 8%;
+  right: 5%;
+}
+
+.background-shapes-consultation .shape-3 {
+  top: 22%;
+  left: 2%;
+}
+
+.background-shapes-consultation .shape-4 {
+  top: 30%;
+  right: 3%;
+}
+
+.background-shapes-consultation .shape-5 {
+  top: 55%;
+  left: 5%;
+}
+
+.background-shapes-consultation .shape-6 {
+  top: 70%;
+  right: 6%;
+}
+
+/* =========================================================
+   التجميع
+   ========================================================= */
+
+.background-shapes-assembly .shape-1 {
+  top: 4%;
+  left: 3%;
+}
+
+.background-shapes-assembly .shape-2 {
+  top: 7%;
+  right: 4%;
+}
+
+.background-shapes-assembly .shape-3 {
+  top: 18%;
+  left: 6%;
+}
+
+.background-shapes-assembly .shape-4 {
+  top: 24%;
+  right: 2%;
+}
+
+.background-shapes-assembly .shape-5 {
+  top: 40%;
+  left: 3%;
+}
+
+.background-shapes-assembly .shape-6 {
+  top: 52%;
+  right: 5%;
+}
+
+.background-shapes-assembly .shape-7 {
+  top: 66%;
+  left: 6%;
+}
+
+.background-shapes-assembly .shape-8 {
+  top: 78%;
+  right: 3%;
+}
+
+/* =========================================================
+   الشاشات الصغيرة
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .background-shape {
+    width: 13px;
+    height: 13px;
+
+    opacity: 0.16;
+  }
+
+  /* نخليها أبعد عن المحتوى في الجوال */
+  .background-shapes-home .shape-1,
+  .background-shapes-home .shape-3,
+  .background-shapes-home .shape-5,
+  .background-shapes-home .shape-7,
+  .background-shapes-home .shape-9,
+  .background-shapes-home .shape-11 {
+    left: 1.5%;
+  }
+
+  .background-shapes-home .shape-2,
+  .background-shapes-home .shape-4,
+  .background-shapes-home .shape-6,
+  .background-shapes-home .shape-8,
+  .background-shapes-home .shape-10 {
+    right: 1.5%;
+  }
+}

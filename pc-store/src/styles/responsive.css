@@ -1,0 +1,35 @@
+/* =========================
+Global Responsive
+========================= */
+
+@media (max-width: 768px) {
+html,
+body,
+#root,
+.app-layout,
+.main-content-wrapper {
+width: 100%;
+max-width: 100%;
+}
+
+body {
+min-width: 320px;
+}
+
+img {
+max-width: 100%;
+height: auto;
+}
+}
+
+/* =========================
+Small Phones
+========================= */
+
+@media (max-width: 480px) {
+html,
+body {
+width: 100%;
+overflow-x: hidden;
+}
+}

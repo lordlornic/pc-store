@@ -3,17 +3,18 @@
   top: 0;
   z-index: 1000;
 
-  width: calc(100% - 50px);
-  margin: 0 25px;
+  width: calc(100% - 40px);
+  margin: 0 20px;
 
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border);
   border-top: none;
 
   backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 
-  border-bottom-left-radius: 70px;
-  border-bottom-right-radius: 70px;
+  border-bottom-left-radius: 45px;
+  border-bottom-right-radius: 45px;
 
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 
@@ -27,9 +28,7 @@ body.dark .header {
 .header.scrolled {
   width: 100%;
   margin: 0;
-
   border-radius: 0;
-
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
 }
 
@@ -39,23 +38,19 @@ body.dark .header {
   min-height: 72px;
 
   margin: 0 auto;
-  padding: 14px 30px;
+  padding: 12px 24px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 20px;
+  gap: 18px;
 }
-
-/* =========================
-   Logo
-========================= */
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 
   flex-shrink: 0;
 }
@@ -67,7 +62,7 @@ body.dark .header {
   border-radius: 10px;
 
   background: var(--gold);
-  color: white;
+  color: #fff;
 
   display: flex;
   align-items: center;
@@ -84,8 +79,10 @@ body.dark .header {
   margin: 0;
 
   color: var(--gold);
-  font-size: 24px;
+
+  font-size: 23px;
   line-height: 1.2;
+  font-weight: 800;
 }
 
 .logo-text p {
@@ -94,23 +91,18 @@ body.dark .header {
   color: var(--text);
   opacity: 0.6;
 
-  font-size: 11px;
+  font-size: 10px;
 }
-
-/* =========================
-   Navigation
-========================= */
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 10px;
+
+  gap: 4px;
 
   white-space: nowrap;
 
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .header.scrolled .nav-links {
@@ -126,14 +118,17 @@ body.dark .header {
 .nav-links a {
   display: flex;
   align-items: center;
-  gap: 8px;
 
-  padding: 8px 12px;
+  gap: 6px;
+
+  padding: 8px 10px;
 
   border-radius: 10px;
 
   color: var(--text);
-  font-size: 14px;
+
+  font-size: 13px;
+  font-weight: 600;
 
   transition: 0.2s ease;
 }
@@ -143,22 +138,18 @@ body.dark .header {
   color: var(--gold);
 }
 
-/* =========================
-   Search
-========================= */
-
 .header-search {
   position: relative;
 
-  width: 300px;
+  width: 280px;
   max-width: 100%;
 
   flex-shrink: 1;
 }
 
 .header.scrolled .header-search {
-  width: min(700px, 100%);
-  margin: 0 20px;
+  width: min(650px, 100%);
+  margin: 0 10px;
 }
 
 .header-search input {
@@ -175,12 +166,21 @@ body.dark .header {
 
   outline: none;
 
+  font-size: 13px;
+
   transition: 0.2s ease;
 }
 
 .header-search input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.08);
+
+  box-shadow:
+    0 0 0 3px rgba(217, 119, 6, 0.08);
+}
+
+.header-search input::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
 }
 
 .search-icon {
@@ -192,19 +192,17 @@ body.dark .header {
   transform: translateY(-50%);
 
   color: var(--text);
+
   opacity: 0.5;
 
   pointer-events: none;
 }
 
-/* =========================
-   Actions
-========================= */
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+
+  gap: 7px;
 
   flex-shrink: 0;
 }
@@ -214,9 +212,12 @@ body.dark .header {
   width: 38px;
   height: 38px;
 
+  padding: 0;
+
   border-radius: 50%;
 
   background: var(--bg);
+
   border: 1px solid var(--border);
 
   color: var(--text);
@@ -231,21 +232,15 @@ body.dark .header {
 .icon-btn:hover,
 .theme-btn:hover {
   background: var(--gold);
+
+  border-color: var(--gold);
+
   color: #fff;
 
   transform: translateY(-2px);
 }
 
-.icon-btn span {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* =========================
-   Tablet
-========================= */
-
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .nav-links {
     display: none;
   }
@@ -255,21 +250,17 @@ body.dark .header {
   }
 
   .header-search {
-    width: min(350px, 45vw);
+    width: min(420px, 45vw);
   }
 }
-
-/* =========================
-   Mobile
-========================= */
 
 @media (max-width: 768px) {
   .header {
     width: 100%;
     margin: 0;
 
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
   }
 
   .header.scrolled {
@@ -277,18 +268,19 @@ body.dark .header {
   }
 
   .header-container {
-    min-height: auto;
+    min-height: 64px;
 
-    padding: 10px 14px;
+    padding: 8px 12px;
 
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
 
-    gap: 10px;
+    gap: 8px;
   }
 
   .logo {
     gap: 7px;
+
+    flex-shrink: 0;
   }
 
   .logo-icon {
@@ -296,11 +288,12 @@ body.dark .header {
     height: 34px;
 
     border-radius: 9px;
+
     font-size: 15px;
   }
 
   .logo-text h1 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .logo-text p {
@@ -308,30 +301,36 @@ body.dark .header {
   }
 
   .header-search {
-    width: 100%;
+    width: auto;
+
+    flex: 1;
+
     min-width: 0;
   }
 
   .header.scrolled .header-search {
-    width: 100%;
+    width: auto;
     margin: 0;
+
+    flex: 1;
   }
 
   .header-search input {
     height: 36px;
 
-    font-size: 12px;
+    font-size: 11px;
 
-    padding: 0 12px 0 34px;
+    padding: 0 10px 0 32px;
   }
 
   .search-icon {
-    left: 11px;
+    left: 10px;
+
     font-size: 13px;
   }
 
   .header-actions {
-    gap: 5px;
+    gap: 4px;
   }
 
   .icon-btn,
@@ -343,22 +342,24 @@ body.dark .header {
   }
 }
 
-/* جوالات صغيرة جدًا */
-
-@media (max-width: 420px) {
+@media (max-width: 430px) {
   .header-container {
-    grid-template-columns: auto 1fr auto;
-    gap: 6px;
-    padding: 9px 10px;
-  }
+    padding: 8px 9px;
 
-  .logo-text h1 {
-    font-size: 16px;
+    gap: 6px;
   }
 
   .logo-icon {
-    width: 31px;
-    height: 31px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text h1 {
+    font-size: 15px;
+  }
+
+  .header-search input {
+    font-size: 10px;
   }
 
   .header-actions {
@@ -367,11 +368,21 @@ body.dark .header {
 
   .icon-btn,
   .theme-btn {
-    width: 31px;
-    height: 31px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-text {
+    display: none;
+  }
+
+  .header-container {
+    gap: 7px;
   }
 
   .header-search input {
-    font-size: 11px;
+    font-size: 10px;
   }
 }

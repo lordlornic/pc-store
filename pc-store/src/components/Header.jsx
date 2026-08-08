@@ -14,6 +14,7 @@ import {
   FiSettings,
   FiLogOut,
   FiCalendar,
+  FiMessageCircle,
 } from "react-icons/fi";
 
 export default function Header() {
@@ -57,106 +58,104 @@ export default function Header() {
 
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      {/* الشعار */}
-      <Link to="/" className="logo">
-        <span className="logo-icon">
-          <FiCpu />
-        </span>
+      <div className="header-container">
+        <Link to="/" className="logo">
+          <span className="logo-icon">
+            <FiCpu />
+          </span>
 
-        <div className="logo-text">
-          <h1>TechForge</h1>
-          <p>Build Beyond Limits</p>
-        </div>
-      </Link>
-
-      {/* روابط التنقل */}
-      <nav className="nav-links">
-        <Link to="/">
-          <FiHome />
-          الرئيسية
-        </Link>
-
-        <Link to="/build">
-          <FiCpu />
-          تركيب
-        </Link>
-
-        <Link to="/assembly">
-          <FiLayers />
-          تجميع
-        </Link>
-
-        <Link to="/repair">
-          <FiTool />
-          الصيانة
-        </Link>
-
-        <Link to="/schedule">
-          <FiCalendar />
-          جدول الحجوزات
-        </Link>
-
-        <Link to="/contact">
-          <FiPhone />
-          تواصل
-        </Link>
-      </nav>
-
-      {/* شريط البحث */}
-      <div className="header-search">
-        <FiSearch className="search-icon" />
-
-        <input
-          type="text"
-          placeholder="ابحث عن 9800X3D أو RTX 5070..."
-        />
-      </div>
-
-      {/* أزرار الهيدر */}
-      <div className="header-actions">
-        {/* تغيير الثيم */}
-        <button className="theme-btn" onClick={changeTheme}>
-          {light ? <FiMoon /> : <FiSun />}
-        </button>
-
-        {/* أدوات المشرف */}
-        {isAdmin ? (
-          <div
-            style={{
-              display: "flex",
-              gap: "10px",
-              alignItems: "center",
-              marginRight: "10px",
-            }}
-          >
-            <Link
-              to="/admin"
-              className="icon-btn"
-              title="لوحة التحكم"
-            >
-              <FiSettings />
-            </Link>
-
-            <button
-              onClick={handleLogout}
-              className="icon-btn"
-              title="تسجيل الخروج"
-              style={{ color: "#ef4444" }}
-            >
-              <FiLogOut />
-            </button>
+          <div className="logo-text">
+            <h1>TechForge</h1>
+            <p>Build Beyond Limits</p>
           </div>
-        ) : (
-          <Link
-            to="/login"
-            className="icon-btn"
-            title="دخول المشرف"
-          >
-            <FiSettings style={{ opacity: 0.3 }} />
+        </Link>
+
+        <nav className="nav-links">
+          <Link to="/">
+            <FiHome />
+            الرئيسية
           </Link>
-        )}
+
+          <Link to="/build">
+            <FiCpu />
+            تركيب
+          </Link>
+
+          <Link to="/assembly">
+            <FiLayers />
+            تجميع
+          </Link>
+
+          <Link to="/repair">
+            <FiTool />
+            الصيانة
+          </Link>
+
+          <Link to="/schedule">
+            <FiCalendar />
+            جدول الحجوزات
+          </Link>
+
+
+        <Link to="/consultation">
+         <FiMessageCircle />
+         الاستشارة
+       </Link>
+
+
+          <Link to="/contact">
+            <FiPhone />
+            تواصل
+          </Link>
+        </nav>
+
+        <div className="header-search">
+          <FiSearch className="search-icon" />
+
+          <input
+            type="text"
+            placeholder="ابحث عن 9800X3D أو RTX 5070..."
+          />
+        </div>
+
+        <div className="header-actions">
+          <button
+            className="theme-btn"
+            onClick={changeTheme}
+            title="تغيير المظهر"
+          >
+            {light ? <FiMoon /> : <FiSun />}
+          </button>
+
+          {isAdmin ? (
+            <>
+              <Link
+                to="/admin"
+                className="icon-btn"
+                title="لوحة التحكم"
+              >
+                <FiSettings />
+              </Link>
+
+              <button
+                onClick={handleLogout}
+                className="icon-btn"
+                title="تسجيل الخروج"
+              >
+                <FiLogOut />
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="icon-btn"
+              title="دخول المشرف"
+            >
+              <FiSettings style={{ opacity: 0.3 }} />
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );
 }
-

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   FiHome, FiCpu, FiLayers, FiTool, FiPhone, 
-  FiShoppingCart, FiHeart, FiBox, FiSettings, FiLogOut, FiUser, FiChevronDown, FiChevronUp, FiMenu, FiX 
+  FiShoppingCart, FiHeart, FiBox, FiSettings, FiLogOut, FiUser, FiChevronDown, FiChevronUp, FiMenu, FiX, FiMessageCircle
 } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
 import '../styles/sidebar.css';
@@ -13,7 +13,7 @@ export default function Sidebar() {
   const navigate = useNavigate();
   
   // حالة فتح وإغلاق السايدبار بالكامل عبر زر الثلاث خطوط
-  const [isOpen, setIsOpen] = useState(true);
+ const [isOpen, setIsOpen] = useState(false);
 
   // حالات القوائم المنسدلة الفرعية
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -64,6 +64,10 @@ export default function Sidebar() {
           </Link>
 
           {/* قائمة الخدمات المنسدلة */}
+          <Link to="/consultation">
+  <FiMessageCircle />
+  الاستشارة
+</Link>
           <div className="sidebar-dropdown-wrapper">
             <div 
               className="sidebar-item dropdown-toggle-btn" 

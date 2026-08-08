@@ -1,7 +1,9 @@
 /* ===== تنسيق عام للصفحة ===== */
 .home-main-wrapper {
+    position: relative;
     width: 100%;
     overflow-x: hidden;
+    isolation: isolate;
 }
 
 /* ===== Trust Bar ===== */

@@ -8,10 +8,10 @@
 --gold: #d97706;
 --gold-hover: #b45309;
 --border: #f2e8dc;
---shadow: 0 4px 20px rgba(217, 119, 6, 0.08);
+--shadow: 0 8px 30px rgba(217, 119, 6, 0.08);
 --radius: 18px;
+--container: 1400px;
 --transition: 0.25s ease;
---container: 1280px;
 }
 
 body.dark {
@@ -32,28 +32,35 @@ body.dark {
   }
 
 html {
-scroll-behavior: smooth;
 width: 100%;
+min-width: 320px;
 overflow-x: hidden;
+scroll-behavior: smooth;
 }
 
 body {
 width: 100%;
 min-width: 320px;
 min-height: 100vh;
+overflow-x: hidden;
+
 font-family: "IBM Plex Sans Arabic", sans-serif;
-background-color: var(--bg);
+background: var(--bg);
 color: var(--text);
+
 direction: rtl;
 text-align: right;
 line-height: 1.6;
-transition: background-color 0.3s ease, color 0.3s ease;
-overflow-x: hidden;
+
+transition:
+background-color 0.3s ease,
+color 0.3s ease;
 }
 
 #root {
 width: 100%;
 min-height: 100vh;
+overflow-x: hidden;
 }
 
 a {
@@ -75,10 +82,71 @@ cursor: pointer;
 img {
 display: block;
 max-width: 100%;
+height: auto;
 }
 
 input,
 textarea,
-select {
+select,
+button {
 max-width: 100%;
+}
+
+.app-layout,
+.main-content-wrapper,
+main {
+width: 100%;
+max-width: 100%;
+min-width: 0;
+}
+
+.container,
+.page-container,
+.section-container {
+width: min(100% - 32px, var(--container));
+margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+.container,
+.page-container,
+.section-container {
+width: calc(100% - 24px);
+}
+
+body {
+font-size: 15px;
+}
+
+h1 {
+font-size: clamp(24px, 7vw, 34px);
+}
+
+h2 {
+font-size: clamp(21px, 6vw, 30px);
+}
+
+h3 {
+font-size: clamp(18px, 5vw, 24px);
+}
+}
+
+@media (max-width: 420px) {
+.container,
+.page-container,
+.section-container {
+width: calc(100% - 20px);
+}
+
+body {
+font-size: 14px;
+}
+}
+
+@media (max-width: 360px) {
+.container,
+.page-container,
+.section-container {
+width: calc(100% - 16px);
+}
 }

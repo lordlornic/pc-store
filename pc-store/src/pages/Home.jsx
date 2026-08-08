@@ -2,13 +2,17 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import Slider from "../components/Slider";
+import BackgroundShapes from "../components/BackgroundShapes";
 import "../styles/home.css";
 
 function Home() {
-  return (
-    <main className="home-main-wrapper">
-      <Hero />
-      <Slider />
+return (
+  <main className="home-main-wrapper">
+    <BackgroundShapes type="home" />
+
+    <Hero />
+
+    <Slider />
 
       {/* قسم شريط الثقة */}
       <section className="trust-bar">
@@ -21,12 +25,12 @@ function Home() {
       {/* قسم الأرقام والإحصائيات */}
       <section className="numbers">
         <div className="number-box">
-          <h2>1500+</h2>
-          <p>عميل سعيد</p>
+          <h2>ةةة</h2>
+          <p>عةةة</p>
         </div>
         <div className="number-box">
-          <h2>99%</h2>
-          <p>رضا العملاء</p>
+          <h2>ةةةةة</h2>
+          <p>سسسس </p>
         </div>
         <div className="number-box">
           <h2>24/7</h2>

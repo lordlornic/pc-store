@@ -8,10 +8,12 @@ import ServicesSchedule from "./pages/ServicesSchedule";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
+import Consultation from "./pages/Consultation";
 import Favorites from "./pages/Favorites";
 import Build from "./pages/Build";
 import Repair from "./pages/Repair";
 import Contact from "./pages/Contact";
+import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -34,6 +36,7 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
 
             <Route path="/cart" element={<Cart />} />
+            <Route path="/consultation" element={<Consultation />} />
             <Route path="/favorites" element={<Favorites />} />
 
             <Route path="/build" element={<Build />} />
@@ -56,6 +59,8 @@ function App() {
         </main>
 
         <Footer />
+
+        <Chat />
       </div>
     </div>
   );
