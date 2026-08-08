@@ -1,4 +1,3 @@
-```jsx
 import { Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -27,10 +26,9 @@ function App() {
       <div className="main-content-wrapper">
         <Header />
 
-        <main className="main-content">
+        <main className="page-content">
           <Routes>
             <Route path="/" element={<Home />} />
-
             <Route path="/schedule" element={<ServicesSchedule />} />
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetails />} />
@@ -64,4 +62,3 @@ function App() {
 }
 
 export default App;
-```
