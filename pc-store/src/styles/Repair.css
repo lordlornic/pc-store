@@ -1,572 +1,426 @@
+/* ============ الصفحة ============ */
+
 .repair-page {
+  position: relative;
   min-height: 100vh;
-  padding: 35px 25px 70px;
+  padding: 20px 20px 50px;
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.repair-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ============ خلفية زخرفية متكررة ============ */
+
+.repair-bg-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 60px 40px;
+  padding: 40px 30px;
+  pointer-events: none;
+}
+
+.repair-bg-icon {
+  justify-self: center;
+  opacity: 0.6;
+}
+
+.repair-bg-icon:nth-child(odd) {
+  transform: rotate(18deg) scale(0.85);
+}
+
+.repair-bg-icon:nth-child(3n) {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+/* ============ العنوان ============ */
+
+.repair-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.repair-header h1 {
+  font-size: 30px;
+  margin: 4px 0 8px;
+  font-weight: 900;
+}
+
+.repair-header p {
+  color: var(--text-sub);
+  max-width: 560px;
+  margin: auto;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+/* ============ مربع المدينة ============ */
+
+.repair-city-box {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 22px;
+  padding: 10px 16px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* ============ التخطيط العام ============ */
+
+.repair-layout {
+  display: block;
+}
+
+.repair-services {
+  width: 100%;
+}
+
+/* ============ تبويبات الأقسام ============ */
+
+.repair-category-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.repair-category-tab {
+  flex: 0 0 auto;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-sub);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.repair-category-tab:hover {
   color: var(--text-main);
 }
 
-
-.repair-container {
-  width: 100%;
-  max-width: 1250px;
-  margin: auto;
-}
-
-
-/* العنوان */
-
-.repair-header {
-
-  text-align: center;
-  margin-bottom: 30px;
-
-}
-
-
-.repair-kicker {
-
+.repair-category-tab.active {
+  border-color: var(--icon-color);
   color: var(--icon-color);
-  text-shadow: var(--icon-glow);
-  font-size: 13px;
-  font-weight: 800;
-
+  box-shadow: 0 0 0 1px var(--icon-color) inset;
 }
 
-
-.repair-header h1 {
-
-  font-size: 38px;
-  margin: 10px 0;
-  font-weight: 900;
-
-}
-
-
-.repair-header p {
-
-  color: var(--text-sub);
-  max-width: 600px;
-  margin: auto;
-  line-height: 1.7;
-
-}
-
-
-
-/* المدينة */
-
-.repair-city-box {
-
-  width: 100%;
-  margin-bottom: 25px;
-  padding: 18px;
-
-  background: var(--card-bg);
-
-  border: 1px solid var(--border-color);
-
-  border-radius: 18px;
-
-}
-
-
-
-/* نخلي الخدمات كامل الصفحة */
-
-.repair-layout {
-
-  display: block;
-
-}
-
-
-.repair-services {
-
-  width:100%;
-
-}
-
-
-.repair-section-heading {
-
-  margin-bottom:20px;
-
-}
-
-
-.repair-section-heading h2 {
-
-  font-size:26px;
-  margin-bottom:5px;
-
-}
-
-
-.repair-section-heading p {
-
-  color:var(--text-sub);
-
-}
-
-
-
-/* شبكة 4 خانات */
+/* ============ شبكة الخدمات ============ */
 
 .repair-services-grid {
-
-  display:grid;
-
-  grid-template-columns:repeat(4,1fr);
-
-  gap:18px;
-
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
-
-
-/* الكروت */
+/* ============ الكرت ============ */
 
 .repair-service-card {
+  min-height: 180px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 
-  min-height:240px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
 
-  padding:20px;
-
-  display:flex;
-
-  flex-direction:column;
-
-  justify-content:space-between;
-
-
-  background:var(--card-bg);
-
-  border:1px solid var(--border-color);
-
-  border-radius:18px;
-
-  transition:.25s ease;
-
+  transition: border-color 0.15s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 180px 100%;
 }
-
 
 .repair-service-card:hover {
-
-  transform:translateY(-5px);
-
-  border-color:var(--icon-color);
-
+  border-color: var(--icon-color);
 }
-
 
 .repair-service-card.selected {
-
-  border-color:var(--icon-color);
-
-  box-shadow:var(--icon-glow);
-
+  border-color: var(--icon-color);
+  box-shadow: 0 0 0 1px var(--icon-color) inset;
 }
-
-
-
-/* أعلى الكرت */
 
 .repair-service-top {
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-
 
 .repair-service-icon {
-
-  width:45px;
-
-  height:45px;
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  border-radius:14px;
-
-  background:var(--wave-color);
-
-  color:var(--icon-color);
-
-  font-size:22px;
-
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--wave-color);
+  color: var(--icon-color);
+  font-size: 16px;
 }
-
-
-
-/* الأكثر فائدة */
 
 .diagnostic-badge {
-
-  font-size:11px;
-
-  padding:5px 10px;
-
-  border-radius:20px;
-
-  color:var(--icon-color);
-
-  background:var(--wave-color);
-
+  font-size: 9.5px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  color: var(--icon-color);
+  background: var(--wave-color);
+  white-space: nowrap;
+  font-weight: 700;
 }
 
-
-
-/* النص */
-
-.repair-service-card h3 {
-
-  margin:18px 0 10px;
-
-  font-size:19px;
-
+.repair-service-content h3 {
+  margin: 12px 0 6px;
+  font-size: 14.5px;
+  line-height: 1.35;
 }
 
-
-.repair-service-card p {
-
-  color:var(--text-sub);
-
-  font-size:14px;
-
-  line-height:1.7;
-
+.repair-service-content p {
+  color: var(--text-sub);
+  font-size: 11.5px;
+  line-height: 1.55;
 }
-
-
-
-/* ملاحظة التشخيص */
 
 .diagnostic-note {
-
-  margin-top:10px;
-
-  padding:10px;
-
-  border-radius:10px;
-
-  background:var(--wave-color);
-
-  color:var(--text-main);
-
-  font-size:12px;
-
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--wave-color);
+  color: var(--text-main);
+  font-size: 10px;
+  line-height: 1.4;
 }
-
-
-
-/* السعر والزر */
 
 .repair-service-bottom {
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  margin-top:15px;
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
 }
-
 
 .repair-service-bottom strong {
-
-  color:var(--icon-color);
-
-  font-size:20px;
-
+  color: var(--icon-color);
+  font-size: 16px;
 }
-
-
 
 .repair-add-btn {
-
-  padding:8px 14px;
-
-  border-radius:10px;
-
-  border:1px solid var(--icon-color);
-
-  background:transparent;
-
-  color:var(--icon-color);
-
-  cursor:pointer;
-
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--icon-color);
+  background: transparent;
+  color: var(--icon-color);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-
 
 .repair-add-btn.added {
-
-  background:var(--icon-color);
-
-  color:var(--bg-main);
-
+  background: var(--icon-color);
+  color: var(--bg-main);
 }
 
-
-
-/* صندوق الطلب ثابت أعلى اليسار */
+/* ============ صندوق الطلب — ثابت أعلى يسار ============ */
 
 .repair-summary {
+  position: fixed;
+  top: 100px;
+  left: 20px;
 
+  width: 250px;
+  padding: 18px;
 
-  position:fixed;
+  z-index: 50;
 
-  top:100px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
 
-  left:20px;
-
-
-  width:250px;
-
-  padding:18px;
-
-
-  z-index:50;
-
-
-  background:var(--card-bg);
-
-  border:1px solid var(--border-color);
-
-  border-radius:18px;
-
-
-  box-shadow:0 10px 30px rgba(0,0,0,.15);
-
-
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
 }
-
-
-
-/* رأس الطلب */
 
 .summary-header {
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  padding-bottom:15px;
-
-  border-bottom:1px solid var(--border-color);
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
 }
-
 
 .summary-header h2 {
-
-  margin:0;
-
-  font-size:20px;
-
+  margin: 0;
+  font-size: 18px;
 }
-
-
 
 .summary-header span {
-
-  color:var(--text-sub);
-
-  font-size:12px;
-
+  color: var(--text-sub);
+  font-size: 11.5px;
 }
 
+.summary-cart-icon {
+  font-size: 18px;
+  color: var(--icon-color);
+}
 
+.empty-summary {
+  text-align: center;
+  padding: 22px 10px;
+  color: var(--text-sub);
+}
 
-/* العناصر */
+.empty-summary-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+.empty-summary p {
+  font-size: 12.5px;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.empty-summary span {
+  font-size: 10.5px;
+}
+
+.summary-services {
+  margin-top: 4px;
+}
 
 .summary-service {
-
-  display:flex;
-
-  justify-content:space-between;
-
-  margin:12px 0;
-
-  font-size:13px;
-
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0;
+  font-size: 12px;
 }
-
 
 .summary-service strong {
-
-  color:var(--icon-color);
-
+  color: var(--icon-color);
 }
 
-
-
-/* الصفوف */
+.summary-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 12px 0;
+}
 
 .summary-row {
-
-  display:flex;
-
-  justify-content:space-between;
-
-  margin:10px 0;
-
-  color:var(--text-sub);
-
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 12.5px;
+  color: var(--text-sub);
 }
-
-
 
 .summary-total {
-
-  margin-top:15px;
-
-  padding-top:15px;
-
-  border-top:1px solid var(--border-color);
-
-  display:flex;
-
-  justify-content:space-between;
-
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-
 
 .summary-total strong {
-
-  color:var(--icon-color);
-
-  font-size:23px;
-
+  color: var(--icon-color);
+  font-size: 20px;
 }
-
-
-
-/* زر المتابعة */
 
 .repair-continue-btn {
-
-  display:block;
-
-  margin-top:20px;
-
-  padding:12px;
-
-  text-align:center;
-
-  border-radius:12px;
-
-  background:var(--icon-color);
-
-  color:var(--bg-main);
-
-  text-decoration:none;
-
-  font-weight:900;
-
+  display: block;
+  margin-top: 18px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--icon-color);
+  color: var(--bg-main);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 13.5px;
+  transition: opacity 0.15s ease;
 }
 
+.repair-continue-btn:hover {
+  opacity: 0.9;
+}
 
 .repair-continue-btn.disabled {
-
-  opacity:.4;
-
+  opacity: 0.4;
+  pointer-events: none;
 }
-
-
-
-/* ملاحظة */
 
 .repair-summary-note {
-
-  font-size:11px;
-
-  color:var(--text-sub);
-
-  text-align:center;
-
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--text-sub);
+  text-align: center;
 }
 
+/* ============ الجوال ============ */
 
+@media (max-width: 1100px) {
+  .repair-summary {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-height: none;
+    margin-top: 30px;
+  }
 
-/* الجوال */
+  .repair-services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-@media(max-width:1100px){
-
-
-.repair-services-grid{
-
- grid-template-columns:repeat(3,1fr);
-
+  .repair-bg-pattern {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
+@media (max-width: 800px) {
+  .repair-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-.repair-summary{
-
- position:relative;
-
- top:auto;
-
- left:auto;
-
- width:auto;
-
- margin-top:30px;
-
+  .repair-bg-pattern {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
+@media (max-width: 500px) {
+  .repair-page {
+    padding: 20px 12px;
+  }
 
-}
+  .repair-header h1 {
+    font-size: 26px;
+  }
 
+  .repair-services-grid {
+    grid-template-columns: 1fr;
+  }
 
-
-@media(max-width:800px){
-
-
-.repair-services-grid{
-
- grid-template-columns:repeat(2,1fr);
-
-}
-
-
-}
-
-
-
-@media(max-width:500px){
-
-
-.repair-page{
-
- padding:20px 12px;
-
-}
-
-
-.repair-services-grid{
-
- grid-template-columns:1fr;
-
-}
-
-
-.repair-header h1{
-
- font-size:30px;
-
-}
-
-
+  .repair-bg-pattern {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
 }

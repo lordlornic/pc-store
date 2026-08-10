@@ -28,7 +28,7 @@
     font-weight: 600;
     box-shadow: var(--shadow, 0 10px 30px rgba(0,0,0,0.3));
     transition: .3s;
-    color: #fff;
+    color: var(--text-main, #1e1b18);
 }
 
 .trust-item:hover {
@@ -82,7 +82,7 @@
     text-align: center;
     font-size: 38px;
     margin-bottom: 45px;
-    color: #fff;
+    color: var(--text-main, #1e1b18);
     font-weight: 900;
 }
 
@@ -113,14 +113,14 @@
 .main-service-card .service-icon {
     font-size: 36px;
     margin-bottom: 15px;
-    background: rgba(59, 130, 246, 0.15);
+    background: var(--wave-color, rgba(59, 130, 246, 0.15));
     padding: 12px;
     border-radius: 14px;
 }
 
 .main-service-card h3 {
     font-size: 22px;
-    color: #fff;
+    color: var(--text-main, #1e1b18);
     margin-bottom: 10px;
 }
 
@@ -168,7 +168,7 @@
 
 .popular-badge {
     background: var(--gold, #3b82f6);
-    color: #fff;
+    color: var(--bg-main, #fff);
     font-size: 10px;
     font-weight: bold;
     padding: 2px 8px;
@@ -178,7 +178,7 @@
 
 .popular-info h4 {
     font-size: 13px;
-    color: #fff;
+    color: var(--text-main, #1e1b18);
     margin: 0;
 }
 
@@ -209,7 +209,7 @@
 .sub-service-tag:hover {
     background: rgba(59, 130, 246, 0.15);
     border-color: var(--gold, #3b82f6);
-    color: #ffffff;
+    color: var(--text-main, #1e1b18);
     transform: translateX(-4px);
 }
 
@@ -219,12 +219,12 @@
     margin: 90px auto;
     text-align: center;
     padding: 0 20px;
-    color: #fff;
+    color: var(--text-main, #1e1b18);
 }
 
 .cta-button {
     background: var(--gold, #3b82f6);
-    color: #fff;
+    color: var(--bg-main, #fff);
     border: none;
     padding: 14px 30px;
     font-size: 16px;

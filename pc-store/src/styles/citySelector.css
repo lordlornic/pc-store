@@ -1,0 +1,31 @@
+.city-selector {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.city-selector label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.city-selector select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.city-selector select:focus {
+  border-color: #d4af37;
+}
+
+.city-info {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}

@@ -15,6 +15,20 @@
   --radius: 18px;
   --container: 1400px;
   --transition: 0.25s ease;
+
+  /* أسماء بديلة تستخدمها الصفحات (مثل Repair.css) */
+  --bg-main: var(--bg);
+  --card-bg: var(--card);
+  --text-main: var(--text);
+  --text-sub: var(--text-light);
+  --border-color: var(--border);
+  --icon-color: var(--gold);
+  --icon-glow: var(--shadow);
+  --wave-color: rgba(217, 119, 6, 0.08);
+
+  /* ديكور الخلفية */
+  --decor-fill: #fdf3e6;
+  --decor-border: #d97706;
 }
 
 body.dark {
@@ -28,6 +42,20 @@ body.dark {
 
   --border: #1e293b;
   --shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+
+  /* أسماء بديلة، تتحدث تلقائيًا بالثيم الداكن */
+  --bg-main: var(--bg);
+  --card-bg: var(--card);
+  --text-main: var(--text);
+  --text-sub: var(--text-light);
+  --border-color: var(--border);
+  --icon-color: var(--gold);
+  --icon-glow: var(--shadow);
+  --wave-color: rgba(37, 99, 235, 0.12);
+
+  /* ديكور الخلفية */
+  --decor-fill: #0d1526;
+  --decor-border: #3b82f6;
 }
 
 * {

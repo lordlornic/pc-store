@@ -14,6 +14,11 @@ import "./styles/cart.css";
 import "./styles/footer.css";
 import "./styles/sidebar.css";
 import "./styles/responsive.css";
+import "./styles/consultation.css";
+import "./styles/favorites.css";
+import "./styles/build.css";
+import "./styles/repair.css";
+import "./styles/contact.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -16,6 +16,11 @@
 }
 
 /* نخلي محتوى الصفحة فوق الأشكال */
+.background-shapes + * {
+  position: relative;
+  z-index: 1;
+}
+
 .home-main-wrapper,
 .home-main-wrapper > * {
   position: relative;
@@ -39,7 +44,9 @@
   align-items: center;
   justify-content: center;
 
-  opacity: 0.22;
+  opacity: 0.45;
+
+  color: var(--decor-border);
 
   pointer-events: none;
 
@@ -55,35 +62,10 @@
   height: 100%;
 
   fill: none;
+  stroke: currentColor;
   stroke-width: 1.4;
 
   filter: drop-shadow(0 0 4px currentColor);
-}
-
-/* =========================================================
-   الثيم الفاتح
-   ========================================================= */
-
-:root:not(.dark) .background-shape {
-  color: rgba(170, 125, 65, 0.55);
-}
-
-:root:not(.dark) .background-shape svg {
-  stroke: currentColor;
-}
-
-/* =========================================================
-   الثيم الداكن
-   ========================================================= */
-
-.dark .background-shape,
-[data-theme="dark"] .background-shape {
-  color: rgba(80, 150, 255, 0.45);
-}
-
-.dark .background-shape svg,
-[data-theme="dark"] .background-shape svg {
-  stroke: currentColor;
 }
 
 /* =========================================================
@@ -94,67 +76,67 @@
 .background-shapes-home .shape-1 {
   top: 4%;
   left: 3%;
-  transform: rotate(-18deg);
+  rotate: -18deg;
 }
 
 .background-shapes-home .shape-2 {
   top: 7%;
   right: 6%;
-  transform: rotate(15deg);
+  rotate: 15deg;
 }
 
 .background-shapes-home .shape-3 {
   top: 16%;
   left: 9%;
-  transform: rotate(22deg);
+  rotate: 22deg;
 }
 
 .background-shapes-home .shape-4 {
   top: 19%;
   right: 3%;
-  transform: rotate(-12deg);
+  rotate: -12deg;
 }
 
 .background-shapes-home .shape-5 {
   top: 28%;
   left: 2%;
-  transform: rotate(8deg);
+  rotate: 8deg;
 }
 
 .background-shapes-home .shape-6 {
   top: 32%;
   right: 8%;
-  transform: rotate(-20deg);
+  rotate: -20deg;
 }
 
 .background-shapes-home .shape-7 {
   top: 43%;
   left: 5%;
-  transform: rotate(14deg);
+  rotate: 14deg;
 }
 
 .background-shapes-home .shape-8 {
   top: 46%;
   right: 3%;
-  transform: rotate(-15deg);
+  rotate: -15deg;
 }
 
 .background-shapes-home .shape-9 {
   top: 58%;
   left: 2%;
-  transform: rotate(-8deg);
+  rotate: -8deg;
 }
 
 .background-shapes-home .shape-10 {
   top: 62%;
   right: 7%;
-  transform: rotate(18deg);
+  rotate: 18deg;
 }
 
 .background-shapes-home .shape-11 {
   top: 73%;
   left: 6%;
-  transform: rotate(-22deg);
+  rotate: -22deg;
 }
 
 /* =========================================================
@@ -187,33 +169,33 @@
 @keyframes bgFloat1 {
   0%,
   100% {
-    transform: translateY(0) rotate(-18deg);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-7px) rotate(-10deg);
+    transform: translateY(-7px);
   }
 }
 
 @keyframes bgFloat2 {
   0%,
   100% {
-    transform: translateY(0) rotate(12deg);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(6px) rotate(18deg);
+    transform: translateY(6px);
   }
 }
 
 @keyframes bgFloat3 {
   0%,
   100% {
-    transform: translateY(0) rotate(-8deg);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-5px) rotate(2deg);
+    transform: translateY(-5px);
   }
 }
 
@@ -348,7 +330,7 @@
     width: 13px;
     height: 13px;
 
-    opacity: 0.16;
+    opacity: 0.3;
   }
 
   /* نخليها أبعد عن المحتوى في الجوال */
