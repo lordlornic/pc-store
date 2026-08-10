@@ -13,7 +13,7 @@ import {
   FiWifi,
 } from "react-icons/fi";
 
-import "../styles/backgroundShapes.css";
+import "../styles/backgroundshapes.css";
 
 const shapeSets = {
   home: [
