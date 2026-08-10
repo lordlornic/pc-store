@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { buildServices, buildCategories, bundleOffers } from "../data/buildServices";
-import "../styles/Build.css";
+import "../styles/build.css";
 
 function BuildBackground() {
   const icons = Array.from({ length: 40 });
