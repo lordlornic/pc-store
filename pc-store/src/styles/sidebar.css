@@ -303,6 +303,12 @@
     box-shadow: -15px 0 50px rgba(0, 0, 0, 0.3);
   }
 
+  /* مساحة فاضية بأسفل القائمة بمقدار حجم الزر العائم + هامش،
+     عشان "تسجيل الدخول" ما ينغطي */
+  .sidebar-footer {
+    padding-bottom: 78px;
+  }
+
   .sidebar-toggle-btn {
     top: auto;
     right: 16px;
@@ -355,5 +361,9 @@
 
     width: 50px;
     height: 50px;
+  }
+
+  .sidebar-footer {
+    padding-bottom: 74px;
   }
 }
