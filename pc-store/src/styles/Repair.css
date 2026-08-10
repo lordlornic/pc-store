@@ -1,0 +1,572 @@
+.repair-page {
+  min-height: 100vh;
+  padding: 35px 25px 70px;
+  color: var(--text-main);
+}
+
+
+.repair-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+
+/* العنوان */
+
+.repair-header {
+
+  text-align: center;
+  margin-bottom: 30px;
+
+}
+
+
+.repair-kicker {
+
+  color: var(--icon-color);
+  text-shadow: var(--icon-glow);
+  font-size: 13px;
+  font-weight: 800;
+
+}
+
+
+.repair-header h1 {
+
+  font-size: 38px;
+  margin: 10px 0;
+  font-weight: 900;
+
+}
+
+
+.repair-header p {
+
+  color: var(--text-sub);
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+
+}
+
+
+
+/* المدينة */
+
+.repair-city-box {
+
+  width: 100%;
+  margin-bottom: 25px;
+  padding: 18px;
+
+  background: var(--card-bg);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 18px;
+
+}
+
+
+
+/* نخلي الخدمات كامل الصفحة */
+
+.repair-layout {
+
+  display: block;
+
+}
+
+
+.repair-services {
+
+  width:100%;
+
+}
+
+
+.repair-section-heading {
+
+  margin-bottom:20px;
+
+}
+
+
+.repair-section-heading h2 {
+
+  font-size:26px;
+  margin-bottom:5px;
+
+}
+
+
+.repair-section-heading p {
+
+  color:var(--text-sub);
+
+}
+
+
+
+/* شبكة 4 خانات */
+
+.repair-services-grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:18px;
+
+}
+
+
+
+/* الكروت */
+
+.repair-service-card {
+
+  min-height:240px;
+
+  padding:20px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:space-between;
+
+
+  background:var(--card-bg);
+
+  border:1px solid var(--border-color);
+
+  border-radius:18px;
+
+  transition:.25s ease;
+
+}
+
+
+.repair-service-card:hover {
+
+  transform:translateY(-5px);
+
+  border-color:var(--icon-color);
+
+}
+
+
+.repair-service-card.selected {
+
+  border-color:var(--icon-color);
+
+  box-shadow:var(--icon-glow);
+
+}
+
+
+
+/* أعلى الكرت */
+
+.repair-service-top {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+}
+
+
+.repair-service-icon {
+
+  width:45px;
+
+  height:45px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  border-radius:14px;
+
+  background:var(--wave-color);
+
+  color:var(--icon-color);
+
+  font-size:22px;
+
+}
+
+
+
+/* الأكثر فائدة */
+
+.diagnostic-badge {
+
+  font-size:11px;
+
+  padding:5px 10px;
+
+  border-radius:20px;
+
+  color:var(--icon-color);
+
+  background:var(--wave-color);
+
+}
+
+
+
+/* النص */
+
+.repair-service-card h3 {
+
+  margin:18px 0 10px;
+
+  font-size:19px;
+
+}
+
+
+.repair-service-card p {
+
+  color:var(--text-sub);
+
+  font-size:14px;
+
+  line-height:1.7;
+
+}
+
+
+
+/* ملاحظة التشخيص */
+
+.diagnostic-note {
+
+  margin-top:10px;
+
+  padding:10px;
+
+  border-radius:10px;
+
+  background:var(--wave-color);
+
+  color:var(--text-main);
+
+  font-size:12px;
+
+}
+
+
+
+/* السعر والزر */
+
+.repair-service-bottom {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-top:15px;
+
+}
+
+
+.repair-service-bottom strong {
+
+  color:var(--icon-color);
+
+  font-size:20px;
+
+}
+
+
+
+.repair-add-btn {
+
+  padding:8px 14px;
+
+  border-radius:10px;
+
+  border:1px solid var(--icon-color);
+
+  background:transparent;
+
+  color:var(--icon-color);
+
+  cursor:pointer;
+
+}
+
+
+.repair-add-btn.added {
+
+  background:var(--icon-color);
+
+  color:var(--bg-main);
+
+}
+
+
+
+/* صندوق الطلب ثابت أعلى اليسار */
+
+.repair-summary {
+
+
+  position:fixed;
+
+  top:100px;
+
+  left:20px;
+
+
+  width:250px;
+
+  padding:18px;
+
+
+  z-index:50;
+
+
+  background:var(--card-bg);
+
+  border:1px solid var(--border-color);
+
+  border-radius:18px;
+
+
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+
+}
+
+
+
+/* رأس الطلب */
+
+.summary-header {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding-bottom:15px;
+
+  border-bottom:1px solid var(--border-color);
+
+}
+
+
+.summary-header h2 {
+
+  margin:0;
+
+  font-size:20px;
+
+}
+
+
+
+.summary-header span {
+
+  color:var(--text-sub);
+
+  font-size:12px;
+
+}
+
+
+
+/* العناصر */
+
+.summary-service {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin:12px 0;
+
+  font-size:13px;
+
+}
+
+
+.summary-service strong {
+
+  color:var(--icon-color);
+
+}
+
+
+
+/* الصفوف */
+
+.summary-row {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin:10px 0;
+
+  color:var(--text-sub);
+
+}
+
+
+
+.summary-total {
+
+  margin-top:15px;
+
+  padding-top:15px;
+
+  border-top:1px solid var(--border-color);
+
+  display:flex;
+
+  justify-content:space-between;
+
+}
+
+
+.summary-total strong {
+
+  color:var(--icon-color);
+
+  font-size:23px;
+
+}
+
+
+
+/* زر المتابعة */
+
+.repair-continue-btn {
+
+  display:block;
+
+  margin-top:20px;
+
+  padding:12px;
+
+  text-align:center;
+
+  border-radius:12px;
+
+  background:var(--icon-color);
+
+  color:var(--bg-main);
+
+  text-decoration:none;
+
+  font-weight:900;
+
+}
+
+
+.repair-continue-btn.disabled {
+
+  opacity:.4;
+
+}
+
+
+
+/* ملاحظة */
+
+.repair-summary-note {
+
+  font-size:11px;
+
+  color:var(--text-sub);
+
+  text-align:center;
+
+}
+
+
+
+/* الجوال */
+
+@media(max-width:1100px){
+
+
+.repair-services-grid{
+
+ grid-template-columns:repeat(3,1fr);
+
+}
+
+
+.repair-summary{
+
+ position:relative;
+
+ top:auto;
+
+ left:auto;
+
+ width:auto;
+
+ margin-top:30px;
+
+}
+
+
+}
+
+
+
+@media(max-width:800px){
+
+
+.repair-services-grid{
+
+ grid-template-columns:repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+@media(max-width:500px){
+
+
+.repair-page{
+
+ padding:20px 12px;
+
+}
+
+
+.repair-services-grid{
+
+ grid-template-columns:1fr;
+
+}
+
+
+.repair-header h1{
+
+ font-size:30px;
+
+}
+
+
+}
