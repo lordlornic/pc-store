@@ -1,5 +1,5 @@
 import React from 'react';
-import '../styles/Build.css';
+import '../styles/build.css';
 
 export default function Build() {
   return (

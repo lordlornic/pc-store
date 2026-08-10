@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { repairServices, repairCategories } from "../data/repairServices";
-import "../styles/Repair.css";
+import "../styles/repair.css";
 
 function RepairBackground() {
   const icons = Array.from({ length: 40 });

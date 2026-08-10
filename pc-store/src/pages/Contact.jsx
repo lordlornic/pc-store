@@ -1,5 +1,5 @@
 import React from 'react';
-import '../styles/Contact.css';
+import '../styles/contact.css';
 
 export default function Contact() {
   return (
