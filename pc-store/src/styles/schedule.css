@@ -91,33 +91,61 @@
 .book-now-btn { width: 100%; margin-top: 20px; background: var(--gold); color: #fff; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
 .book-now-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3); }
 
-/* ============ الجوال ============ */
+/* ============ الجوال (تابلت) ============ */
 
-@media (max-width: 768px) {
-    .schedule-page { margin: 20px auto; padding: 0 12px; }
-    .calendar-container { padding: 15px; }
-    .calendar-controls { gap: 8px; }
-    .calendar-controls h2 { font-size: 18px; }
-    .calendar-grid { gap: 8px; }
-    .calendar-day { min-height: 95px; padding: 9px; }
-    .day-number { font-size: 19px; }
-    .day-card-bottom { gap: 6px; }
+@media (max-width: 900px) {
+    .schedule-page { margin: 24px auto; padding: 0 14px; }
+    .calendar-container { padding: 16px; border-radius: 16px; }
+    .calendar-grid { gap: 6px; }
+    .calendar-day { min-height: 88px; padding: 8px; border-radius: 10px; }
+    .day-number { font-size: 17px; }
+    .hijri-date { font-size: 9px; }
+    .inner-day-name { font-size: 9.5px; }
+    .full-stamp { font-size: 13px; padding: 4px 10px; }
+    .bookings-progress { margin-top: 8px; }
+    .progress-text { font-size: 9.5px; }
+    .in-card-btn { font-size: 10.5px; padding: 6px 4px; }
 }
 
-@media (max-width: 480px) {
-    .schedule-header h1 { font-size: 21px; flex-wrap: wrap; }
-    .schedule-header p { font-size: 12px; }
-    .calendar-controls { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-    .calendar-controls h2 { order: -1; width: 100%; text-align: center; }
-    .month-btn { padding: 7px 14px; font-size: 12px; }
-    .calendar-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .calendar-day { min-height: 125px; padding: 10px; border-radius: 12px; }
-    .day-number { font-size: 21px; }
-    .hijri-date { font-size: 9px; }
-    .inner-day-name { font-size: 10px; }
-    .offer-badge { font-size: 9px; padding: 2px 6px; }
-    .full-stamp { font-size: 13px; padding: 4px 10px; }
-    .in-card-btn { font-size: 11px; padding: 7px 4px; }
-    .day-modal { padding: 18px; width: calc(100% - 24px); }
-    .day-modal h3 { font-size: 17px; }
+/* ============ الجوال (هاتف) ============ */
+
+@media (max-width: 600px) {
+    .schedule-header h1 { font-size: 20px; gap: 8px; }
+    .schedule-header p { font-size: 11.5px; }
+
+    .calendar-controls { flex-wrap: wrap; row-gap: 8px; }
+    .calendar-controls h2 { order: -1; width: 100%; text-align: center; font-size: 17px; }
+    .month-btn { padding: 6px 12px; font-size: 11.5px; }
+
+    /* نبقي 7 أعمدة (شكل تقويم حقيقي) بدل ما ينكسر لعمودين */
+    .calendar-grid { gap: 4px; }
+    .calendar-day { min-height: 62px; padding: 5px; border-radius: 8px; gap: 2px; }
+
+    .day-card-header { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+    .date-right { flex-direction: row-reverse; align-items: baseline; gap: 4px; }
+    .day-left { flex-direction: row; align-items: center; gap: 4px; }
+
+    .day-number { font-size: 13px; }
+    .hijri-date { font-size: 7px; margin-top: 0; }
+    .inner-day-name { font-size: 7px; }
+    .offer-badge { font-size: 7px; padding: 1px 4px; border-radius: 6px; }
+
+    .full-stamp { font-size: 9px; padding: 2px 6px; border-width: 1px; }
+
+    .bookings-progress { height: 3px; margin-top: 4px; }
+    .progress-text { display: none; } /* نخفي الأرقام بالجوال، البار كافي بصريًا */
+
+    .in-card-btn { font-size: 8px; padding: 4px 2px; border-radius: 5px; line-height: 1.2; }
+
+    .day-modal { padding: 16px; width: calc(100% - 20px); border-radius: 16px; }
+    .day-modal h3 { font-size: 16px; gap: 6px; margin-bottom: 14px; padding-bottom: 10px; }
+    .modal-hijri { font-size: 12px; }
+    .detail-card { padding: 10px; font-size: 12px; }
+    .book-now-btn { padding: 12px; font-size: 13.5px; }
+}
+
+@media (max-width: 380px) {
+    .calendar-day { min-height: 54px; padding: 4px; }
+    .day-number { font-size: 11px; }
+    .in-card-btn { display: none; } /* الشاشات الصغيرة جدًا: نعتمد على فتح المودال بالضغط على الخانة نفسها */
 }
