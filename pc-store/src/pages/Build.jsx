@@ -1,116 +1,257 @@
-import React from 'react';
-import '../styles/build.css';
+import React from "react";
+import { Link } from "react-router-dom";
+import CitySelector from "../components/CitySelector";
+import { cities } from "../data/cities";
+import { buildServices, buildCategories, bundleOffers } from "../data/buildServices";
+import "../styles/Build.css";
 
-export default function Build() {
+function BuildBackground() {
+  const icons = Array.from({ length: 40 });
+
   return (
-    <div className="build-page-wrapper">
-      {/* الزخارف الجانبية المتعرجة */}
-      <div className="side-decoration right-wave"></div>
-      <div className="side-decoration left-wave"></div>
-
-      <div className="build-page-container">
-        {/* رأس الصفحة */}
-        <div className="build-header">
-          <h2>خدمات البناء والتركيب</h2>
-          <p>احترافية في التعامل مع القطع، دقة في التركيب، ولمسة هندسية تبرز فخامة جهازك.</p>
-        </div>
-
-        {/* الخانات الأربع (أعرض وتغطي الصفحة بشكل أنيق) */}
-        <div className="build-main-grid">
-          
-          {/* 1. تركيب القطع */}
-          <div className="build-feature-card">
-            <div className="card-image">
-              <img src="/images/build-setup.jpg" alt="تركيب قطع الكمبيوتر" />
-            </div>
-            <div className="card-content">
-              <h3>تركيب القطع الأساسية</h3>
-              <ul className="service-details">
-                <li><i className="fa-solid fa-microchip theme-icon"></i> تركيب المعالج (CPU) بحذر تام.</li>
-                <li><i className="fa-solid fa-memory theme-icon"></i> تثبيت اللوحة الأم وتوصيل الطاقات.</li>
-                <li><i className="fa-solid fa-plug theme-icon"></i> تركيب كرت الشاشة والرامات بدقة.</li>
-              </ul>
-              <button className="book-btn">احجز الخدمة</button>
-            </div>
-          </div>
-
-          {/* 2. تركيب المبردات */}
-          <div className="build-feature-card">
-            <div className="card-image">
-              <img src="/images/cooler-setup.jpg" alt="تركيب مبردات مائية" />
-            </div>
-            <div className="card-content">
-              <h3>تركيب المبردات (AIO & Air)</h3>
-              <ul className="service-details">
-                <li><i className="fa-solid fa-snowflake theme-icon"></i> تركيب المبردات المائية والهوائية.</li>
-                <li><i className="fa-solid fa-droplet theme-icon"></i> توزيع المعجون الحراري باحترافية.</li>
-                <li><i className="fa-solid fa-fan theme-icon"></i> توجيه المراوح لأفضل تدفق هواء.</li>
-              </ul>
-              <button className="book-btn">احجز الخدمة</button>
-            </div>
-          </div>
-
-          {/* 3. الإكسسوارات */}
-          <div className="build-feature-card">
-            <div className="card-image">
-              <img src="/images/rgb-setup.jpg" alt="تركيب إكسسوارات" />
-            </div>
-            <div className="card-content">
-              <h3>إكسسوارات وإنارة RGB</h3>
-              <ul className="service-details">
-                <li><i className="fa-solid fa-lightbulb theme-icon"></i> تركيب كابلات Strimer المضيئة.</li>
-                <li><i className="fa-solid fa-wand-magic-sparkles theme-icon"></i> تثبيت أشرطة LED ومراوح إضافية.</li>
-                <li><i className="fa-solid fa-bolt theme-icon"></i> ربط المتحكمات (Hubs) ومزامنة الألوان.</li>
-              </ul>
-              <button className="book-btn">احجز الخدمة</button>
-            </div>
-          </div>
-
-          {/* 4. الكيبل مانجمنت */}
-          <div className="build-feature-card">
-            <div className="card-image">
-              <img src="/images/cable-management.jpg" alt="ترتيب الكابلات" />
-            </div>
-            <div className="card-content">
-              <h3>ترتيب الكابلات (Cable Management)</h3>
-              <ul className="service-details">
-                <li><i className="fa-solid fa-network-wired theme-icon"></i> إخفاء الأسلاك بشكل هندسي نظيف.</li>
-                <li><i className="fa-solid fa-server theme-icon"></i> ترتيب خلفية الكيس لسهولة الصيانة.</li>
-                <li><i className="fa-solid fa-check-double theme-icon"></i> تحسين المظهر العام وتدفق الهواء.</li>
-              </ul>
-              <button className="book-btn">احجز الخدمة</button>
-            </div>
-          </div>
-
-        </div>
-
-        {/* قسم الأكثر طلباً */}
-        <div className="bestsellers-section">
-          <h2 className="section-title">الأكثر طلباً من عملائنا</h2>
-          <div className="bestsellers-grid">
-            
-            <div className="bestseller-box">
-              <div className="box-info">
-                <span className="badge">الخدمة الشاملة</span>
-                <h3>بناء جهاز كامل + Cable Management</h3>
-                <p>الخدمة الأكثر مبيعاً! نركب لك الجهاز من الصفر مع ترتيب كابلات احترافي يضمن لك شكل خرافي وأداء مستقر.</p>
-                <button className="book-btn outline">احجز الخدمة</button>
-              </div>
-            </div>
-
-            <div className="bestseller-box">
-              <div className="box-info">
-                <span className="badge">ترقية الأداء</span>
-                <h3>تركيب مبرد مائي + تغيير معجون</h3>
-                <p>تخلص من الحرارة العالية! نركب لك المبرد المائي الجديد مع تنظيف المعالج ووضع معجون حراري أصلي.</p>
-                <button className="book-btn outline">احجز الخدمة</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
+    <div className="build-bg-pattern" aria-hidden="true">
+      {icons.map((_, index) => (
+        <svg
+          key={index}
+          className="build-bg-icon"
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <rect
+            x="7"
+            y="7"
+            width="10"
+            height="10"
+            rx="1.5"
+            stroke="var(--icon-color)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M9 2v3M13 2v3M15 2v3M9 19v3M13 19v3M15 19v3M2 9h3M2 13h3M2 15h3M19 9h3M19 13h3M19 15h3"
+            stroke="var(--icon-color)"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+        </svg>
+      ))}
     </div>
   );
 }
+
+function Build() {
+  const [city, setCity] = React.useState("");
+  const [activeCategory, setActiveCategory] = React.useState(buildCategories[0].id);
+  const [selectedServices, setSelectedServices] = React.useState([]);
+
+  const selectedCity = cities.find((item) => item.name === city);
+
+  const toggleService = (service) => {
+    setSelectedServices((current) => {
+      const exists = current.some((item) => item.id === service.id);
+      if (exists) {
+        return current.filter((item) => item.id !== service.id);
+      }
+      return [...current, service];
+    });
+  };
+
+  // نتحقق هل عندنا عرض مفعّل حاليًا (مثلاً مبرد مائي مختار)
+  const activeBundle = bundleOffers.find((bundle) =>
+    bundle.requiredServiceIds.every((id) =>
+      selectedServices.some((service) => service.id === id)
+    )
+  );
+
+  const servicesTotal = selectedServices.reduce(
+    (total, service) => total + service.price,
+    0
+  );
+
+  const bundleDiscount = activeBundle
+    ? activeBundle.addOnPrice - activeBundle.originalAddOnPrice
+    : 0;
+
+  const shippingPrice = selectedCity ? selectedCity.shipping : 0;
+  const totalPrice = servicesTotal + shippingPrice + bundleDiscount;
+
+  const visibleServices = buildServices.filter(
+    (service) => service.category === activeCategory
+  );
+
+  return (
+    <section className="build-page">
+      <BuildBackground />
+
+      <div className="build-container">
+        <header className="build-header">
+          <h1>خدمات التركيب</h1>
+          <p>
+            عندك قطعة وتبي تركيبها؟ اختر القطع اللي تحتاج تركيبها ونضيفها
+            كلها لنفس الطلب.
+          </p>
+        </header>
+
+        <div className="build-city-box">
+          <CitySelector value={city} onChange={setCity} />
+        </div>
+
+        <div className="build-layout">
+          <main className="build-services">
+            <div className="build-category-tabs">
+              {buildCategories.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  className={`build-category-tab ${
+                    activeCategory === category.id ? "active" : ""
+                  }`}
+                  onClick={() => setActiveCategory(category.id)}
+                >
+                  {category.title}
+                </button>
+              ))}
+            </div>
+
+            <div className="build-services-grid">
+              {visibleServices.map((service) => {
+                const isSelected = selectedServices.some(
+                  (item) => item.id === service.id
+                );
+
+                return (
+                  <article
+                    key={service.id}
+                    className={`build-service-card ${
+                      isSelected ? "selected" : ""
+                    }`}
+                  >
+                    <div className="build-service-top">
+                      <div className="build-service-icon">🔩</div>
+                    </div>
+
+                    <div className="build-service-content">
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+
+                      {service.bundle && (
+                        <div className="bundle-note">
+                          {service.bundle.note}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="build-service-bottom">
+                      <strong>{service.price} ريال</strong>
+
+                      <button
+                        type="button"
+                        className={`build-add-btn ${
+                          isSelected ? "added" : ""
+                        }`}
+                        onClick={() => toggleService(service)}
+                      >
+                        {isSelected ? "✓ تمت الإضافة" : "+ إضافة"}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {activeBundle && (
+              <div className="build-bundle-banner">
+                🎁 عرض متاح: أضف "{activeBundle.addOnTitle}" الآن بسعر{" "}
+                {activeBundle.addOnPrice} ريال بدل{" "}
+                {activeBundle.originalAddOnPrice} ريال
+              </div>
+            )}
+          </main>
+
+          <aside className="build-summary">
+            <div className="summary-header">
+              <div>
+                <h2>طلبك</h2>
+                <span>{selectedServices.length} خدمات</span>
+              </div>
+              <div className="summary-cart-icon">🛒</div>
+            </div>
+
+            {selectedServices.length === 0 ? (
+              <div className="empty-summary">
+                <div className="empty-summary-icon">🛒</div>
+                <p>لم تضف أي خدمة بعد</p>
+                <span>اختر القطع اللي تحتاج تركيبها</span>
+              </div>
+            ) : (
+              <div className="summary-services">
+                {selectedServices.map((service) => (
+                  <div className="summary-service" key={service.id}>
+                    <span>{service.title}</span>
+                    <strong>{service.price} ريال</strong>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="summary-divider" />
+
+            <div className="summary-row">
+              <span>الخدمات</span>
+              <strong>{servicesTotal} ريال</strong>
+            </div>
+
+            {activeBundle && (
+              <div className="summary-row bundle-row">
+                <span>خصم العرض</span>
+                <strong>{bundleDiscount} ريال</strong>
+              </div>
+            )}
+
+            <div className="summary-row">
+              <span>
+                {selectedCity?.type === "local"
+                  ? "الاستلام المحلي"
+                  : "النقل والشحن"}
+              </span>
+              <strong>
+                {selectedCity
+                  ? shippingPrice === 0
+                    ? "مجاني"
+                    : `${shippingPrice} ريال`
+                  : "اختر المدينة"}
+              </strong>
+            </div>
+
+            <div className="summary-total">
+              <span>الإجمالي</span>
+              <strong>{selectedCity ? `${totalPrice} ريال` : "--"}</strong>
+            </div>
+
+            {selectedServices.length > 0 && selectedCity ? (
+              <Link to="/schedule" className="build-continue-btn">
+                متابعة واختيار الموعد
+                <span>📅</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="build-continue-btn disabled"
+                disabled
+              >
+                اختر المدينة والقطع أولاً
+              </button>
+            )}
+
+            <p className="build-summary-note">
+              يمكنك تعديل طلبك قبل تأكيد الحجز.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Build;

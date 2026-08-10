@@ -1,31 +1,64 @@
 .city-selector {
   width: 100%;
-  margin-bottom: 30px;
 }
 
 .city-selector label {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
   font-weight: 700;
+  color: var(--text);
 }
 
 .city-selector select {
   width: 100%;
-  padding: 14px 16px;
+  padding: 11px 14px;
+
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--text);
+
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  background: #111;
-  color: #fff;
-  font-size: 16px;
-  outline: none;
+
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.city-selector select:hover {
+  border-color: var(--gold);
 }
 
 .city-selector select:focus {
-  border-color: #d4af37;
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.city-selector select option {
+  background: var(--card);
+  color: var(--text);
 }
 
 .city-info {
   margin-top: 10px;
-  font-size: 14px;
-  opacity: 0.8;
+  padding: 9px 12px;
+
+  border-radius: 10px;
+  background: rgba(217, 119, 6, 0.08);
+
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
 }

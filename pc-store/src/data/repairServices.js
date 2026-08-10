@@ -48,6 +48,34 @@ export const repairServices = [
     description: "تنظيف مراوح الكيس والمبرد من الغبار المتراكم.",
     price: 30,
   },
+  {
+    id: "external-polish",
+    category: "cleaning",
+    title: "تلميع الكيس الخارجي",
+    description: "تنظيف وتلميع هيكل الكيس من الخارج وإزالة البصمات والأتربة.",
+    price: 20,
+  },
+  {
+    id: "keyboard-cleaning",
+    category: "cleaning",
+    title: "تنظيف لوحة المفاتيح",
+    description: "تنظيف عميق للوحة المفاتيح وإزالة الأوساخ من بين الأزرار.",
+    price: 25,
+  },
+  {
+    id: "sanitizing",
+    category: "cleaning",
+    title: "تعقيم الجهاز",
+    description: "تعقيم كامل لسطح الجهاز ولوحة المفاتيح والماوس.",
+    price: 15,
+  },
+  {
+    id: "screen-cleaning",
+    category: "cleaning",
+    title: "تنظيف الشاشة",
+    description: "تنظيف آمن للشاشة بدون خدش أو ترك بقايا.",
+    price: 15,
+  },
 
   // فحص وتشخيص
   {
@@ -93,6 +121,34 @@ export const repairServices = [
     description: "فحص صحة الهارد أو SSD واكتشاف القطاعات التالفة.",
     price: 20,
   },
+  {
+    id: "pre-purchase-check",
+    category: "diagnostic",
+    title: "فحص شامل قبل الشراء",
+    description: "فحص جهاز مستعمل قبل شرائه للتأكد من سلامته وخلوه من المشاكل.",
+    price: 40,
+  },
+  {
+    id: "battery-check",
+    category: "diagnostic",
+    title: "فحص البطارية (لابتوب)",
+    description: "فحص صحة البطارية وقدرتها على الشحن والاحتفاظ بالطاقة.",
+    price: 20,
+  },
+  {
+    id: "power-consumption",
+    category: "diagnostic",
+    title: "قياس استهلاك الطاقة",
+    description: "قياس استهلاك الجهاز الفعلي للكهرباء والمقارنة بالمواصفات.",
+    price: 15,
+  },
+  {
+    id: "network-check",
+    category: "diagnostic",
+    title: "فحص الشبكة والواي فاي",
+    description: "فحص أداء الاتصال بالإنترنت وقوة استقبال الواي فاي.",
+    price: 20,
+  },
 
   // إصلاح مشاكل
   {
@@ -136,5 +192,47 @@ export const repairServices = [
     title: "مشاكل BIOS",
     description: "ضبط أو تحديث إعدادات BIOS وحل مشاكلها.",
     price: 45,
+  },
+  {
+    id: "sound-issues",
+    category: "repair",
+    title: "إصلاح مشاكل الصوت",
+    description: "حل مشاكل عدم صدور الصوت أو تقطيعه.",
+    price: 30,
+  },
+  {
+    id: "network-repair",
+    category: "repair",
+    title: "إصلاح مشاكل الشبكة",
+    description: "حل مشاكل انقطاع الإنترنت أو عدم اكتشاف الشبكة.",
+    price: 30,
+  },
+  {
+    id: "data-recovery",
+    category: "repair",
+    title: "استعادة الملفات المحذوفة",
+    description: "محاولة استرجاع الملفات المحذوفة بالخطأ من الجهاز.",
+    price: 60,
+  },
+  {
+    id: "virus-removal",
+    category: "repair",
+    title: "إزالة الفيروسات",
+    description: "فحص شامل وإزالة الفيروسات والبرامج الضارة.",
+    price: 35,
+  },
+  {
+    id: "usb-repair",
+    category: "repair",
+    title: "إصلاح منافذ USB",
+    description: "فحص وإصلاح منافذ USB التي لا تعمل.",
+    price: 35,
+  },
+  {
+    id: "windows-activation",
+    category: "repair",
+    title: "تفعيل الويندوز",
+    description: "تفعيل نسخة الويندوز الأصلية على الجهاز.",
+    price: 25,
   },
 ];

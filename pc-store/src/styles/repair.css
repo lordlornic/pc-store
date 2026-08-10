@@ -24,22 +24,14 @@
   z-index: 0;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 60px 40px;
-  padding: 40px 30px;
+  gap: 40px;
+  padding: 30px;
+  opacity: 0.08;
   pointer-events: none;
 }
 
 .repair-bg-icon {
   justify-self: center;
-  opacity: 0.6;
-}
-
-.repair-bg-icon:nth-child(odd) {
-  transform: rotate(18deg) scale(0.85);
-}
-
-.repair-bg-icon:nth-child(3n) {
-  transform: rotate(-12deg) scale(1.15);
 }
 
 /* ============ العنوان ============ */
@@ -63,13 +55,13 @@
   font-size: 13px;
 }
 
-/* ============ مربع المدينة ============ */
+/* ============ مربع المدينة (مصغّر أكثر) ============ */
 
 .repair-city-box {
   width: 100%;
-  max-width: 480px;
+  max-width: 340px;
   margin: 0 auto 22px;
-  padding: 10px 16px;
+  padding: 8px 14px;
 
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -125,25 +117,25 @@
 .repair-services-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
-/* ============ الكرت ============ */
+/* ============ الكرت (مكبّر) ============ */
 
 .repair-service-card {
-  min-height: 180px;
-  padding: 18px;
+  min-height: 215px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 18px;
 
   transition: border-color 0.15s ease;
   content-visibility: auto;
-  contain-intrinsic-size: 180px 100%;
+  contain-intrinsic-size: 215px 100%;
 }
 
 .repair-service-card:hover {
@@ -162,20 +154,20 @@
 }
 
 .repair-service-icon {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--wave-color);
   color: var(--icon-color);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .diagnostic-badge {
-  font-size: 9.5px;
-  padding: 4px 9px;
+  font-size: 10px;
+  padding: 4px 10px;
   border-radius: 20px;
   color: var(--icon-color);
   background: var(--wave-color);
@@ -184,24 +176,24 @@
 }
 
 .repair-service-content h3 {
-  margin: 12px 0 6px;
-  font-size: 14.5px;
+  margin: 14px 0 7px;
+  font-size: 16px;
   line-height: 1.35;
 }
 
 .repair-service-content p {
   color: var(--text-sub);
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.55;
 }
 
 .diagnostic-note {
   margin-top: 8px;
-  padding: 7px 9px;
+  padding: 8px 10px;
   border-radius: 8px;
   background: var(--wave-color);
   color: var(--text-main);
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1.4;
 }
 
@@ -209,23 +201,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-color);
 }
 
 .repair-service-bottom strong {
   color: var(--icon-color);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .repair-add-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 7px 14px;
+  border-radius: 9px;
   border: 1px solid var(--icon-color);
   background: transparent;
   color: var(--icon-color);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -236,24 +228,25 @@
   color: var(--bg-main);
 }
 
-/* ============ صندوق الطلب — ثابت أعلى يسار ============ */
+/* ============ صندوق الطلب — ثابت، وسط الشاشة رأسيًا، أطول وأعرض ============ */
 
 .repair-summary {
   position: fixed;
-  top: 100px;
-  left: 20px;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
 
-  width: 250px;
-  padding: 18px;
+  width: 280px;
+  padding: 26px;
 
   z-index: 50;
 
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: 22px;
 
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  max-height: calc(100vh - 140px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+  max-height: calc(100vh - 80px);
   overflow-y: auto;
 }
 
@@ -261,56 +254,56 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .summary-header h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .summary-header span {
   color: var(--text-sub);
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 
 .summary-cart-icon {
-  font-size: 18px;
+  font-size: 20px;
   color: var(--icon-color);
 }
 
 .empty-summary {
   text-align: center;
-  padding: 22px 10px;
+  padding: 30px 10px;
   color: var(--text-sub);
 }
 
 .empty-summary-icon {
-  font-size: 24px;
-  margin-bottom: 8px;
+  font-size: 28px;
+  margin-bottom: 10px;
   opacity: 0.5;
 }
 
 .empty-summary p {
-  font-size: 12.5px;
+  font-size: 13.5px;
   margin-bottom: 4px;
   color: var(--text-main);
 }
 
 .empty-summary span {
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .summary-services {
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .summary-service {
   display: flex;
   justify-content: space-between;
-  margin: 9px 0;
-  font-size: 12px;
+  margin: 11px 0;
+  font-size: 13px;
 }
 
 .summary-service strong {
@@ -320,20 +313,20 @@
 .summary-divider {
   height: 1px;
   background: var(--border-color);
-  margin: 12px 0;
+  margin: 14px 0;
 }
 
 .summary-row {
   display: flex;
   justify-content: space-between;
-  margin: 8px 0;
-  font-size: 12.5px;
+  margin: 10px 0;
+  font-size: 13.5px;
   color: var(--text-sub);
 }
 
 .summary-total {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
@@ -342,20 +335,20 @@
 
 .summary-total strong {
   color: var(--icon-color);
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .repair-continue-btn {
   display: block;
-  margin-top: 18px;
-  padding: 12px;
+  margin-top: 20px;
+  padding: 14px;
   text-align: center;
-  border-radius: 12px;
+  border-radius: 13px;
   background: var(--icon-color);
   color: var(--bg-main);
   text-decoration: none;
   font-weight: 900;
-  font-size: 13.5px;
+  font-size: 14.5px;
   transition: opacity 0.15s ease;
 }
 
@@ -369,19 +362,20 @@
 }
 
 .repair-summary-note {
-  margin-top: 10px;
-  font-size: 10px;
+  margin-top: 12px;
+  font-size: 10.5px;
   color: var(--text-sub);
   text-align: center;
 }
 
 /* ============ الجوال ============ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .repair-summary {
     position: relative;
     top: auto;
     left: auto;
+    transform: none;
     width: auto;
     max-height: none;
     margin-top: 30px;
