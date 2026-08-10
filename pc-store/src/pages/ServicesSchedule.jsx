@@ -7,10 +7,10 @@ function ServicesSchedule() {
   const [selectedDay, setSelectedDay] = useState(null);
 
   const adminBookings = {
-    8: 10,  
-    10: 5,
-    14: 9,
-    22: 10,
+    8: 4,
+    10: 2,
+    14: 3,
+    22: 5,
   };
 
   const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -34,21 +34,18 @@ function ServicesSchedule() {
   const checkDayDetails = (day) => {
     const dateOfSquare = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
     const today = new Date();
-    today.setHours(0, 0, 0, 0); // تصفير الوقت لمقارنة الأيام بدقة تامة
+    today.setHours(0, 0, 0, 0);
 
     const diffTime = dateOfSquare.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
-    // الماضي: ما قبل اليوم. 
+
     const isPast = diffDays < 0;
-    
-    // الحجز السريع: اليوم الحالي + الـ 3 أيام القادمة (إجمالي 4 أيام يعتبر حجز مستعجل)
-    const isClose = diffDays >= 0 && diffDays <= 3; 
-    
+    const isClose = diffDays >= 0 && diffDays <= 3;
+
     const currentBookings = adminBookings[day] || 0;
 
     let details = {
-      isFull: currentBookings >= 10,
+      isFull: currentBookings >= 5,
       bookingsCount: currentBookings,
       isPast: isPast,
       isClose: isClose,
@@ -65,7 +62,7 @@ function ServicesSchedule() {
   };
 
   const nextMonth = () => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1));
-  
+
   const prevMonth = () => {
     const today = new Date();
     if (currentDate.getFullYear() > today.getFullYear() || (currentDate.getFullYear() === today.getFullYear() && currentDate.getMonth() > today.getMonth())) {
@@ -75,7 +72,7 @@ function ServicesSchedule() {
 
   const renderCalendar = () => {
     const days = [];
-    
+
     for (let i = 0; i < firstDayOfMonth; i++) {
       days.push(<div key={`empty-${i}`} className="calendar-day empty"></div>);
     }
@@ -89,16 +86,13 @@ function ServicesSchedule() {
 
       days.push(
         <div key={d} className={`calendar-day ${statusClass} ${details.offer ? 'has-offer' : ''}`}>
-          
-          {/* الهيدر حق المربع */}
+
           <div className="day-card-header">
-            {/* يمين: الميلادي والهجري */}
             <div className="date-right">
               <span className="day-number">{d}</span>
               <span className="hijri-date">{hijriDate}</span>
             </div>
 
-            {/* يسار: العرض واسم اليوم */}
             <div className="day-left">
               {details.offer && !details.isFull && !details.isPast && (
                 <span className="offer-badge">٪ عرض</span>
@@ -106,23 +100,20 @@ function ServicesSchedule() {
               <span className="inner-day-name">{dayName}</span>
             </div>
           </div>
-          
-          {/* ختم "محجوز" المحسن */}
+
           {details.isFull && <div className="full-stamp">محجوز</div>}
-          
-          {/* مؤشر الحجوزات والزر أسفل المربع */}
+
           {!details.isFull && !details.isPast && (
             <div className="day-card-bottom">
               <div className="bookings-progress">
-                <div className="progress-bar" style={{width: `${(details.bookingsCount / 10) * 100}%`}}></div>
+                <div className="progress-bar" style={{width: `${(details.bookingsCount / 5) * 100}%`}}></div>
                 <div className="progress-text">
-                  <span>10</span> {/* اليمين: الحد الأقصى */}
-                  <span>{details.bookingsCount}</span> {/* اليسار: المحجوز */}
+                  <span>5</span>
+                  <span>{details.bookingsCount}</span>
                 </div>
               </div>
 
-              {/* زر الحجز المباشر من المربع */}
-              <button 
+              <button
                 className={`in-card-btn ${details.isClose ? 'quick-book' : 'normal-book'}`}
                 onClick={() => setSelectedDay({ day: d, dayName, hijriDate, ...details })}
               >
@@ -140,7 +131,7 @@ function ServicesSchedule() {
     <section className="schedule-page">
       <div className="schedule-header">
         <h1><FiCalendar /> جدول الخدمات والحجوزات</h1>
-        <p>الحد الأقصى 10 حجوزات يومياً لضمان جودة وسرعة الخدمة.</p>
+        <p>الحد الأقصى 5 حجوزات يومياً لضمان جودة وسرعة الخدمة.</p>
       </div>
 
       <div className="calendar-container">
@@ -159,12 +150,12 @@ function ServicesSchedule() {
         <div className="day-modal-overlay" onClick={() => setSelectedDay(null)}>
           <div className="day-modal" onClick={e => e.stopPropagation()}>
             <button className="close-modal-btn" onClick={() => setSelectedDay(null)}><FiX /></button>
-            
+
             <h3>
-              {selectedDay.dayName}، {selectedDay.day} {monthNames[currentDate.getMonth()]} 
+              {selectedDay.dayName}، {selectedDay.day} {monthNames[currentDate.getMonth()]}
               <span className="modal-hijri"> ({selectedDay.hijriDate})</span>
             </h3>
-            
+
             <div className="modal-content-details">
               {selectedDay.offer && (
                 <div className="detail-card offer-card">
@@ -172,10 +163,9 @@ function ServicesSchedule() {
                 </div>
               )}
 
-              {/* رسالة الحجز السريع المحسنة */}
               {selectedDay.urgentFee && (
                 <div className="detail-card urgent-card">
-                  <FiAlertTriangle /> 
+                  <FiAlertTriangle />
                   <div>
                     <strong>حجز سريع ⚡</strong>
                     <p style={{marginTop: "5px", fontSize: "12px", opacity: 0.9}}>
@@ -190,7 +180,7 @@ function ServicesSchedule() {
               </div>
 
               <div className="booking-status">
-                <span>الحجوزات الحالية: <strong>{selectedDay.bookingsCount} من 10</strong></span>
+                <span>الحجوزات الحالية: <strong>{selectedDay.bookingsCount} من 5</strong></span>
               </div>
             </div>
 

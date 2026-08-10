@@ -10,11 +10,10 @@
     flex-direction: column;
 }
 
-/* تنسيق جهة اليسار (العرض واسم اليوم) */
 .day-left {
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* لأن الاتجاه RTL، هذا يخليها يسار المربع */
+    align-items: flex-end;
     gap: 6px;
 }
 
@@ -34,7 +33,6 @@
     animation: pulse 2s infinite;
 }
 
-/* ختم "محجوز" بمنتصف المربع (أفخم بكثير) */
 .full-stamp {
     position: absolute;
     top: 50%;
@@ -51,7 +49,6 @@
     letter-spacing: 1px;
 }
 
-/* باقي التنسيقات ثابتة كما هي */
 .schedule-page { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
 .schedule-header { text-align: center; margin-bottom: 30px; }
 .schedule-header h1 { font-size: 28px; color: var(--gold); display: flex; justify-content: center; align-items: center; gap: 12px; }
@@ -93,3 +90,34 @@
 .booking-status { text-align: center; margin-top: 10px; font-size: 14px; color: var(--text); }
 .book-now-btn { width: 100%; margin-top: 20px; background: var(--gold); color: #fff; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
 .book-now-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3); }
+
+/* ============ الجوال ============ */
+
+@media (max-width: 768px) {
+    .schedule-page { margin: 20px auto; padding: 0 12px; }
+    .calendar-container { padding: 15px; }
+    .calendar-controls { gap: 8px; }
+    .calendar-controls h2 { font-size: 18px; }
+    .calendar-grid { gap: 8px; }
+    .calendar-day { min-height: 95px; padding: 9px; }
+    .day-number { font-size: 19px; }
+    .day-card-bottom { gap: 6px; }
+}
+
+@media (max-width: 480px) {
+    .schedule-header h1 { font-size: 21px; flex-wrap: wrap; }
+    .schedule-header p { font-size: 12px; }
+    .calendar-controls { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+    .calendar-controls h2 { order: -1; width: 100%; text-align: center; }
+    .month-btn { padding: 7px 14px; font-size: 12px; }
+    .calendar-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .calendar-day { min-height: 125px; padding: 10px; border-radius: 12px; }
+    .day-number { font-size: 21px; }
+    .hijri-date { font-size: 9px; }
+    .inner-day-name { font-size: 10px; }
+    .offer-badge { font-size: 9px; padding: 2px 6px; }
+    .full-stamp { font-size: 13px; padding: 4px 10px; }
+    .in-card-btn { font-size: 11px; padding: 7px 4px; }
+    .day-modal { padding: 18px; width: calc(100% - 24px); }
+    .day-modal h3 { font-size: 17px; }
+}
