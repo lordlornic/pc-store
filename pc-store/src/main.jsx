@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 import { CartProvider } from "./context/CartContext";
+import { ServiceOrderProvider } from "./context/ServiceOrderProvider";
 import App from "./App.jsx";
 
 import "./styles/global.css";
@@ -23,9 +24,11 @@ import "./styles/contact.css";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <ServiceOrderProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ServiceOrderProvider>
     </CartProvider>
   </StrictMode>
 );

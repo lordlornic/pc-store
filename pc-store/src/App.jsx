@@ -10,6 +10,7 @@ import Products from "./pages/Products";
 import Cart from "./pages/Cart";
 import Consultation from "./pages/Consultation";
 import Favorites from "./pages/Favorites";
+import Orders from "./pages/Orders";
 import Build from "./pages/Build";
 import Repair from "./pages/Repair";
 import Contact from "./pages/Contact";
@@ -36,6 +37,7 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
 
             <Route path="/cart" element={<Cart />} />
+            <Route path="/orders" element={<Orders />} />
             <Route path="/consultation" element={<Consultation />} />
             <Route path="/favorites" element={<Favorites />} />
 

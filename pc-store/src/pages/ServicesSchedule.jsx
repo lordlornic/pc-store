@@ -1,10 +1,15 @@
 import React, { useState, useMemo } from "react";
 import { FiCalendar, FiInfo, FiAlertTriangle, FiCheckCircle, FiX } from "react-icons/fi";
+import { cities } from "../data/cities";
+import { useServiceOrder } from "../context/useServiceOrder";
 import "../styles/schedule.css";
 
 function ServicesSchedule() {
+  const { city, items } = useServiceOrder();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDay, setSelectedDay] = useState(null);
+  const selectedCity = cities.find((item) => item.name === city);
+  const servicesTotal = items.reduce((total, service) => total + service.price, 0);
 
   const adminBookings = {
     8: 4,
@@ -134,6 +139,19 @@ function ServicesSchedule() {
         <p>الحد الأقصى 5 حجوزات يومياً لضمان جودة وسرعة الخدمة.</p>
       </div>
 
+      <div className="detail-card urgent-card" role="status">
+        <FiInfo />
+        <span>هذا الجدول للمعاينة فقط؛ المواعيد والأعداد المعروضة تجريبية، ولا يتم تسجيل حجز فعلي أو تحصيل أي مبلغ.</span>
+      </div>
+
+      <div className="detail-card info-card" aria-label="ملخص الطلب">
+        <div>
+          <strong>ملخص طلبك</strong>
+          <p>{items.length ? items.map((service) => service.title).join("، ") : "لم تختر خدمات بعد"}</p>
+          <p>المدينة: {selectedCity?.name || "لم تُحدد"} · الخدمات: {servicesTotal} ريال · النقل: {selectedCity ? `${selectedCity.shipping} ريال` : "يُحدد بعد اختيار المدينة"}</p>
+        </div>
+      </div>
+
       <div className="calendar-container">
         <div className="calendar-controls">
           <button onClick={prevMonth} className="month-btn">الشهر السابق</button>
@@ -184,7 +202,9 @@ function ServicesSchedule() {
               </div>
             </div>
 
-            <button className="book-now-btn">متابعة تأكيد الحجز 📅</button>
+            <button className="book-now-btn" type="button" disabled>
+              الحجز الفعلي غير متاح حاليًا
+            </button>
           </div>
         </div>
       )}

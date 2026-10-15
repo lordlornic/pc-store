@@ -81,7 +81,7 @@ export default function Header() {
             تركيب
           </Link>
 
-          <Link to="/assembly">
+          <Link to="/build">
             <FiLayers />
             تجميع
           </Link>

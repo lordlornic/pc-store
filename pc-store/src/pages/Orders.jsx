@@ -6,23 +6,7 @@ function Orders() {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    // جلب الطلبات الوهمية أو المحفوظة
-    const savedOrders = JSON.parse(localStorage.getItem("techforge_orders")) || [
-      {
-        id: "TF-98241",
-        date: "2026-08-04",
-        total: 4849,
-        status: "قيد التجهيز",
-        items: [{ name: "RTX 5070 Gaming OC", quantity: 1, price: 2999 }, { name: "Ryzen 7 9800X3D", quantity: 1, price: 1850 }]
-      },
-      {
-        id: "TF-87123",
-        date: "2026-07-28",
-        total: 1850,
-        status: "تم التوصيل",
-        items: [{ name: "Ryzen 7 9800X3D", quantity: 1, price: 1850 }]
-      }
-    ];
+    const savedOrders = JSON.parse(localStorage.getItem("techforge_orders")) || [];
     setOrders(savedOrders);
   }, []);
 

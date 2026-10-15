@@ -30,7 +30,7 @@ export default function Navbar() {
           <nav className="nav-links">
             <Link to="/" className="nav-item">الرئيسية</Link>
             <Link to="/build" className="nav-item">بناء</Link>
-            <Link to="/assembly" className="nav-item">تجميع</Link>
+            <Link to="/build" className="nav-item">تجميع</Link>
             <Link to="/maintenance" className="nav-item">الصيانة</Link>
             <Link to="/contact" className="nav-item">تواصل</Link>
           </nav>

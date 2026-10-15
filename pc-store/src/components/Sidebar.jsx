@@ -82,8 +82,8 @@ export default function Sidebar() {
                 <Link to="/build" className={`sub-item ${location.pathname === '/build' ? 'active' : ''}`}>
                   بناء وتجهيز
                 </Link>
-                <Link to="/assembly" className={`sub-item ${location.pathname === '/assembly' ? 'active' : ''}`}>
-                  تجميع
+                <Link to="/build" className={`sub-item ${location.pathname === '/build' ? 'active' : ''}`}>
+                  تجميع وتركيب
                 </Link>
                 <Link to="/repair" className={`sub-item ${location.pathname === '/repair' ? 'active' : ''}`}>
                   الصيانة

@@ -60,8 +60,8 @@ function Cart() {
         <Link to="/" className="back-home-btn">
           الرجوع للرئيسية
         </Link>
-        <button className="checkout-btn" onClick={() => alert("جاري الانتقال لصفحة الدفع...")}>
-          أكمل الدفع 💳
+        <button className="checkout-btn" type="button" disabled>
+          إتمام الطلب والدفع غير متاحين حاليًا
         </button>
       </div>
     </div>

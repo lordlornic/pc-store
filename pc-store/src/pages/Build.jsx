@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { buildServices, buildCategories, bundleOffers } from "../data/buildServices";
+import { useServiceOrder } from "../context/useServiceOrder";
 import "../styles/build.css";
 
 function BuildBackground() {
@@ -41,28 +42,20 @@ function BuildBackground() {
 }
 
 function Build() {
-  const [city, setCity] = React.useState("");
+  const { city, setCity, items: selectedServices, toggleService, removeService } = useServiceOrder();
   const [activeCategory, setActiveCategory] = React.useState(buildCategories[0].id);
-  const [selectedServices, setSelectedServices] = React.useState([]);
 
   const selectedCity = cities.find((item) => item.name === city);
 
-  const toggleService = (service) => {
-    setSelectedServices((current) => {
-      const exists = current.some((item) => item.id === service.id);
-      if (exists) {
-        return current.filter((item) => item.id !== service.id);
-      }
-      return [...current, service];
-    });
-  };
-
   // نتحقق هل عندنا عرض مفعّل حاليًا (مثلاً مبرد مائي مختار)
-  const activeBundle = bundleOffers.find((bundle) =>
+  const availableBundle = bundleOffers.find((bundle) =>
     bundle.requiredServiceIds.every((id) =>
-      selectedServices.some((service) => service.id === id)
+      selectedServices.some((service) => service.source === "build" && service.id === id)
     )
   );
+  const activeBundle = availableBundle && selectedServices.some(
+    (service) => service.source === availableBundle.addOnSource && service.id === availableBundle.addOnServiceId
+  ) ? availableBundle : null;
 
   const servicesTotal = selectedServices.reduce(
     (total, service) => total + service.price,
@@ -117,7 +110,7 @@ function Build() {
             <div className="build-services-grid">
               {visibleServices.map((service) => {
                 const isSelected = selectedServices.some(
-                  (item) => item.id === service.id
+                  (item) => item.key === `build:${service.id}`
                 );
 
                 return (
@@ -150,7 +143,7 @@ function Build() {
                         className={`build-add-btn ${
                           isSelected ? "added" : ""
                         }`}
-                        onClick={() => toggleService(service)}
+                        onClick={() => toggleService(service, "build")}
                       >
                         {isSelected ? "✓ تمت الإضافة" : "+ إضافة"}
                       </button>
@@ -160,11 +153,13 @@ function Build() {
               })}
             </div>
 
-            {activeBundle && (
+            {availableBundle && (
               <div className="build-bundle-banner">
-                🎁 عرض متاح: أضف "{activeBundle.addOnTitle}" الآن بسعر{" "}
-                {activeBundle.addOnPrice} ريال بدل{" "}
-                {activeBundle.originalAddOnPrice} ريال
+                {activeBundle ? (
+                  <>🎁 تم تطبيق العرض: {activeBundle.addOnTitle} بسعر {activeBundle.addOnPrice} ريال.</>
+                ) : (
+                  <>🎁 أضف {availableBundle.addOnTitle} من <Link to="/repair">صفحة الصيانة</Link> بسعر {availableBundle.addOnPrice} ريال بدل {availableBundle.originalAddOnPrice} ريال عند اختيار المبرد المائي.</>
+                )}
               </div>
             )}
           </main>
@@ -187,9 +182,12 @@ function Build() {
             ) : (
               <div className="summary-services">
                 {selectedServices.map((service) => (
-                  <div className="summary-service" key={service.id}>
+                  <div className="summary-service" key={service.key}>
                     <span>{service.title}</span>
-                    <strong>{service.price} ريال</strong>
+                    <span>
+                      <strong>{service.price} ريال</strong>
+                      <button type="button" aria-label={`حذف ${service.title}`} onClick={() => removeService(service.key)}>×</button>
+                    </span>
                   </div>
                 ))}
               </div>

@@ -97,7 +97,7 @@ export default function Footer() {
 
           <ul>
             <li>
-              <Link to="/assembly">
+              <Link to="/build">
                 <FiChevronLeft />
                 تجميع الكمبيوتر
               </Link>
@@ -175,8 +175,6 @@ export default function Footer() {
           </p>
 
           <div className="footer-bottom-links">
-            <Link to="/privacy">الخصوصية</Link>
-            <Link to="/terms">الشروط والأحكام</Link>
           </div>
 
           <button

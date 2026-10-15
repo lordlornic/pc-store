@@ -67,10 +67,11 @@ function ProductDetails() {
         <div style={{ display: "flex", gap: "15px", marginTop: "20px" }}>
           <button
             onClick={() => addToCart(product)}
+            disabled={product.stock === 0}
             className="checkout-btn"
             style={{ flex: 1, padding: "14px", cursor: "pointer" }}
           >
-            أضف للسلة 🛒
+            {product.stock === 0 ? "نفد المخزون" : "أضف للسلة 🛒"}
           </button>
 
           <button

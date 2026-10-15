@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { repairServices, repairCategories } from "../data/repairServices";
+import { bundleOffers } from "../data/buildServices";
+import { useServiceOrder } from "../context/useServiceOrder";
 import "../styles/repair.css";
 
 function RepairBackground() {
@@ -78,28 +80,32 @@ function RepairBackground() {
 }
 
 function Repair() {
-  const [city, setCity] = React.useState("");
+  const { city, setCity, items: selectedServices, toggleService, removeService } = useServiceOrder();
   const [activeCategory, setActiveCategory] = React.useState(repairCategories[0].id);
-  const [selectedServices, setSelectedServices] = React.useState([]);
 
   const selectedCity = cities.find((item) => item.name === city);
-
-  const toggleService = (service) => {
-    setSelectedServices((current) => {
-      const exists = current.some((item) => item.id === service.id);
-      if (exists) {
-        return current.filter((item) => item.id !== service.id);
-      }
-      return [...current, service];
-    });
-  };
 
   const servicesTotal = selectedServices.reduce(
     (total, service) => total + service.price,
     0
   );
+  const activeBundle = bundleOffers.find((bundle) =>
+    bundle.requiredServiceIds.every((id) =>
+      selectedServices.some(
+        (service) => service.source === "build" && service.id === id
+      )
+    ) &&
+    selectedServices.some(
+      (service) =>
+        service.source === bundle.addOnSource &&
+        service.id === bundle.addOnServiceId
+    )
+  );
+  const bundleDiscount = activeBundle
+    ? activeBundle.addOnPrice - activeBundle.originalAddOnPrice
+    : 0;
   const shippingPrice = selectedCity ? selectedCity.shipping : 0;
-  const totalPrice = servicesTotal + shippingPrice;
+  const totalPrice = servicesTotal + shippingPrice + bundleDiscount;
 
   const visibleServices = repairServices.filter(
     (service) => service.category === activeCategory
@@ -142,7 +148,7 @@ function Repair() {
             <div className="repair-services-grid">
               {visibleServices.map((service) => {
                 const isSelected = selectedServices.some(
-                  (item) => item.id === service.id
+                  (item) => item.key === `repair:${service.id}`
                 );
 
                 return (
@@ -182,7 +188,7 @@ function Repair() {
                         className={`repair-add-btn ${
                           isSelected ? "added" : ""
                         }`}
-                        onClick={() => toggleService(service)}
+                        onClick={() => toggleService(service, "repair")}
                       >
                         {isSelected ? "✓ تمت الإضافة" : "+ إضافة"}
                       </button>
@@ -211,9 +217,12 @@ function Repair() {
             ) : (
               <div className="summary-services">
                 {selectedServices.map((service) => (
-                  <div className="summary-service" key={service.id}>
+                  <div className="summary-service" key={service.key}>
                     <span>{service.title}</span>
-                    <strong>{service.price} ريال</strong>
+                    <span>
+                      <strong>{service.price} ريال</strong>
+                      <button type="button" aria-label={`حذف ${service.title}`} onClick={() => removeService(service.key)}>×</button>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -225,6 +234,13 @@ function Repair() {
               <span>الخدمات</span>
               <strong>{servicesTotal} ريال</strong>
             </div>
+
+            {activeBundle && (
+              <div className="summary-row">
+                <span>خصم العرض</span>
+                <strong>{bundleDiscount} ريال</strong>
+              </div>
+            )}
 
             <div className="summary-row">
               <span>

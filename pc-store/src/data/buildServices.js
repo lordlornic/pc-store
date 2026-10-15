@@ -132,6 +132,8 @@ export const bundleOffers = [
   {
     id: "cooler-cleaning-bundle",
     requiredServiceIds: ["install-liquid-cooler"],
+    addOnServiceId: "deep-cleaning",
+    addOnSource: "repair",
     addOnTitle: "تنظيف شامل",
     addOnPrice: 45,
     originalAddOnPrice: 75,
