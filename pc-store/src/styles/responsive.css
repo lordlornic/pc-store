@@ -1,35 +1,295 @@
-/* =========================
-Global Responsive
-========================= */
-
+/* Shared mobile layout fixes. Imported last so page styles can stay focused. */
 @media (max-width: 768px) {
-html,
-body,
-#root,
-.app-layout,
-.main-content-wrapper {
-width: 100%;
-max-width: 100%;
+  html,
+  body,
+  #root,
+  .app-layout,
+  .main-content-wrapper,
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    min-width: 320px;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  .schedule-page,
+  .admin-container,
+  .orders-container,
+  .contact-container,
+  .consultation-page {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-card,
+  .order-card,
+  .day-modal,
+  .consultation-form-card {
+    min-width: 0;
+  }
 }
 
-body {
-min-width: 320px;
+@media (max-width: 600px) {
+  .build-page,
+  .repair-page {
+    padding: 18px 12px 32px;
+  }
+
+  .build-header h1,
+  .repair-header h1 {
+    font-size: clamp(22px, 6vw, 26px);
+  }
+
+  .build-header p,
+  .repair-header p {
+    font-size: 12px;
+  }
+
+  .build-category-tabs,
+  .repair-category-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 1px 8px;
+    margin: 0 -1px 14px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .build-category-tab,
+  .repair-category-tab {
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .build-services-grid,
+  .repair-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .build-service-card,
+  .repair-service-card {
+    min-width: 0;
+    min-height: 190px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .build-service-icon,
+  .repair-service-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .build-service-content h3,
+  .repair-service-content h3 {
+    margin: 10px 0 5px;
+    font-size: 13px;
+  }
+
+  .build-service-content p,
+  .repair-service-content p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .build-service-bottom,
+  .repair-service-bottom {
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .build-service-bottom strong,
+  .repair-service-bottom strong {
+    font-size: 14px;
+  }
+
+  .build-add-btn,
+  .repair-add-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .build-summary,
+  .repair-summary {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .summary-header h2 {
+    font-size: 17px;
+  }
+
+  .summary-total strong {
+    font-size: 19px;
+  }
+
+  .schedule-page {
+    margin: 20px auto;
+    padding: 0 10px;
+  }
+
+  .calendar-container {
+    padding: 10px 7px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .calendar-day {
+    min-width: 0;
+    min-height: 58px;
+    padding: 4px 3px;
+    border-radius: 7px;
+  }
+
+  .schedule-header {
+    margin-bottom: 18px;
+  }
+
+  .schedule-header h1 {
+    font-size: 19px;
+  }
+
+  .calendar-controls {
+    margin-bottom: 14px;
+  }
+
+  .month-btn {
+    min-height: 38px;
+  }
+
+  .day-modal-overlay {
+    padding: 12px;
+  }
+
+  .day-modal {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .auth-container {
+    min-height: calc(100dvh - 90px);
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .admin-container,
+  .orders-container {
+    margin: 24px auto;
+    padding: 0 12px;
+  }
+
+  .admin-header h2,
+  .orders-header h2 {
+    font-size: 24px;
+  }
+
+  .admin-card,
+  .order-card {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .admin-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .add-btn {
+    grid-column: auto;
+  }
+
+  .admin-product-item,
+  .prod-info {
+    min-width: 0;
+  }
+
+  .admin-product-item {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .prod-info {
+    gap: 9px;
+  }
+
+  .order-top,
+  .order-footer {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .order-status {
+    padding: 5px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
 }
 
-img {
-max-width: 100%;
-height: auto;
-}
+@media (max-width: 380px) {
+  .build-services-grid,
+  .repair-services-grid {
+    gap: 8px;
+  }
+
+  .build-service-card,
+  .repair-service-card {
+    min-height: 180px;
+    padding: 10px;
+  }
+
+  .build-add-btn,
+  .repair-add-btn {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  .calendar-container {
+    padding: 8px 5px;
+  }
+
+  .calendar-day {
+    min-height: 52px;
+    padding: 3px 2px;
+  }
+
+  .calendar-controls h2 {
+    font-size: 15px;
+  }
+
+  .month-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .admin-product-item {
+    flex-wrap: wrap;
+  }
 }
 
-/* =========================
-Small Phones
-========================= */
-
-@media (max-width: 480px) {
-html,
-body {
-width: 100%;
-overflow-x: hidden;
-}
-}
