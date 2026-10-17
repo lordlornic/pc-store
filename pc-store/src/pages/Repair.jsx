@@ -5,6 +5,7 @@ import { cities } from "../data/cities";
 import { repairServices, repairCategories } from "../data/repairServices";
 import { bundleOffers } from "../data/buildServices";
 import { useServiceOrder } from "../context/useServiceOrder";
+import { getServiceImage, getServiceImageSet } from "../data/serviceImages";
 import "../styles/repair.css";
 
 function RepairBackground() {
@@ -80,7 +81,7 @@ function RepairBackground() {
 }
 
 function Repair() {
-  const { city, setCity, items: selectedServices, toggleService, removeService } = useServiceOrder();
+  const { city, setCity, items: selectedServices, toggleService, removeService, priceOverrides } = useServiceOrder();
   const [activeCategory, setActiveCategory] = React.useState(repairCategories[0].id);
 
   const selectedCity = cities.find((item) => item.name === city);
@@ -102,14 +103,17 @@ function Repair() {
     )
   );
   const bundleDiscount = activeBundle
-    ? activeBundle.addOnPrice - activeBundle.originalAddOnPrice
+    ? activeBundle.addOnPrice - Number(priceOverrides?.[`repair:${activeBundle.addOnServiceId}`] ?? activeBundle.originalAddOnPrice)
     : 0;
   const shippingPrice = selectedCity ? selectedCity.shipping : 0;
   const totalPrice = servicesTotal + shippingPrice + bundleDiscount;
 
-  const visibleServices = repairServices.filter(
-    (service) => service.category === activeCategory
-  );
+  const visibleServices = repairServices
+    .filter((service) => service.category === activeCategory)
+    .map((service) => ({
+      ...service,
+      price: Number(priceOverrides?.[`repair:${service.id}`] ?? service.price),
+    }));
 
   return (
     <section className="repair-page">
@@ -158,6 +162,18 @@ function Repair() {
                       isSelected ? "selected" : ""
                     }`}
                   >
+                    <div className="service-photo">
+                      <img
+                        src={getServiceImage("repair", service.id)}
+                        srcSet={getServiceImageSet("repair", service.id)}
+                        sizes="(max-width: 380px) 90vw, (max-width: 900px) 46vw, 30vw"
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="service-photo-label">صيانة وفحص</span>
+                    </div>
+
                     <div className="repair-service-top">
                       <div className="repair-service-icon">
                         {service.diagnostic ? "🔍" : "🔧"}

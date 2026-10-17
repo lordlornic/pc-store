@@ -21,6 +21,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Admin from "./pages/Admin";
 import ProductDetails from "./pages/ProductDetails";
 import Checkout from "./pages/Checkout";
+import ServicePricesAdmin from "./pages/ServicePricesAdmin";
 
 function App() {
   return (
@@ -57,6 +58,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/admin/service-prices"
+              element={
+                <ProtectedRoute>
+                  <ServicePricesAdmin />
+                </ProtectedRoute>
+              }
+            />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -71,4 +80,3 @@ function App() {
 }
 
 export default App;
-

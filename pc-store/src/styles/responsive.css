@@ -346,6 +346,107 @@
   outline-offset: 3px;
 }
 
+.build-header h1,
+.repair-header h1 {
+  letter-spacing: -0.03em;
+}
+
+.build-header p,
+.repair-header p {
+  max-width: 620px;
+}
+
+.build-bg-pattern,
+.repair-bg-pattern {
+  opacity: 0.045;
+}
+
+.build-service-card,
+.repair-service-card {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+  contain-intrinsic-size: 340px 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.build-service-card:hover,
+.repair-service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+}
+
+.service-photo {
+  position: relative;
+  height: 142px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--wave-color), var(--card-bg));
+}
+
+.service-photo::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(6, 12, 24, 0.67));
+  content: "";
+  pointer-events: none;
+}
+
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 0.35s ease;
+}
+
+.build-service-card:hover .service-photo img,
+.repair-service-card:hover .service-photo img {
+  transform: scale(1.045);
+}
+
+.service-photo-label {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 1;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(13, 20, 33, 0.46);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.build-service-top,
+.repair-service-top {
+  justify-content: space-between;
+}
+
+.build-service-content,
+.repair-service-content {
+  flex: 1 0 auto;
+}
+
+.build-service-bottom,
+.repair-service-bottom {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.build-summary,
+.repair-summary {
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+}
+
 @media (max-width: 1150px) {
   .build-layout,
   .repair-layout {
@@ -405,9 +506,15 @@
 
   .build-service-card,
   .repair-service-card {
-    min-height: 205px;
+    min-height: 0;
     padding: 12px;
+    gap: 9px;
+    border-radius: 16px;
   }
+
+  .service-photo { height: 112px; border-radius: 11px; }
+
+  .service-photo-label { right: 7px; bottom: 7px; padding: 4px 7px; font-size: 9px; }
 
   .build-category-tabs,
   .repair-category-tabs {
@@ -433,7 +540,9 @@
 
   .build-service-card,
   .repair-service-card {
-    min-height: 180px;
+    min-height: 0;
     padding: 14px;
   }
+
+  .service-photo { height: 152px; }
 }

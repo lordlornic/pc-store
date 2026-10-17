@@ -4,6 +4,7 @@ import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { buildServices, buildCategories, bundleOffers } from "../data/buildServices";
 import { useServiceOrder } from "../context/useServiceOrder";
+import { getServiceImage, getServiceImageSet } from "../data/serviceImages";
 import "../styles/build.css";
 
 function BuildBackground() {
@@ -42,7 +43,7 @@ function BuildBackground() {
 }
 
 function Build() {
-  const { city, setCity, items: selectedServices, toggleService, removeService } = useServiceOrder();
+  const { city, setCity, items: selectedServices, toggleService, removeService, priceOverrides } = useServiceOrder();
   const [activeCategory, setActiveCategory] = React.useState(buildCategories[0].id);
 
   const selectedCity = cities.find((item) => item.name === city);
@@ -63,15 +64,18 @@ function Build() {
   );
 
   const bundleDiscount = activeBundle
-    ? activeBundle.addOnPrice - activeBundle.originalAddOnPrice
+    ? activeBundle.addOnPrice - Number(priceOverrides?.[`repair:${activeBundle.addOnServiceId}`] ?? activeBundle.originalAddOnPrice)
     : 0;
 
   const shippingPrice = selectedCity ? selectedCity.shipping : 0;
   const totalPrice = servicesTotal + shippingPrice + bundleDiscount;
 
-  const visibleServices = buildServices.filter(
-    (service) => service.category === activeCategory
-  );
+  const visibleServices = buildServices
+    .filter((service) => service.category === activeCategory)
+    .map((service) => ({
+      ...service,
+      price: Number(priceOverrides?.[`build:${service.id}`] ?? service.price),
+    }));
 
   return (
     <section className="build-page">
@@ -120,6 +124,18 @@ function Build() {
                       isSelected ? "selected" : ""
                     }`}
                   >
+                    <div className="service-photo">
+                      <img
+                        src={getServiceImage("build", service.id)}
+                        srcSet={getServiceImageSet("build", service.id)}
+                        sizes="(max-width: 380px) 90vw, (max-width: 900px) 46vw, 30vw"
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="service-photo-label">تركيب وتجميع</span>
+                    </div>
+
                     <div className="build-service-top">
                       <div className="build-service-icon">🔩</div>
                     </div>

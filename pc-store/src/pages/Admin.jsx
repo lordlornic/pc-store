@@ -52,7 +52,10 @@ function Admin() {
       
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" }}>
         <h1 style={{ fontSize: "28px", fontWeight: "700" }}>🛠️ لوحة التحكم وإدارة المنتجات</h1>
-        <Link to="/" className="back-home-btn" style={{ padding: "10px 20px" }}>الرئيسية</Link>
+        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <Link to="/admin/service-prices" className="back-home-btn" style={{ padding: "10px 20px" }}>إدارة أسعار الخدمات</Link>
+          <Link to="/" className="back-home-btn" style={{ padding: "10px 20px" }}>الرئيسية</Link>
+        </div>
       </div>
 
       {/* نموذج إضافة منتج جديد */}
