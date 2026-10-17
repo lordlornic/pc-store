@@ -293,3 +293,147 @@
   }
 }
 
+/* Build and repair pages: keep cards readable across desktop and mobile. */
+.build-container,
+.repair-container {
+  max-width: 1320px;
+}
+
+.build-layout,
+.repair-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 320px);
+  gap: clamp(18px, 2vw, 30px);
+}
+
+.build-summary,
+.repair-summary {
+  width: auto;
+  min-width: 0;
+}
+
+.build-services-grid,
+.repair-services-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.build-service-card,
+.repair-service-card {
+  min-width: 0;
+  min-height: 225px;
+  padding: clamp(14px, 1.5vw, 22px);
+}
+
+.build-category-tab,
+.repair-category-tab {
+  min-height: 44px;
+}
+
+.build-add-btn,
+.repair-add-btn {
+  min-height: 42px;
+  padding-inline: 12px;
+}
+
+.build-category-tab:focus-visible,
+.repair-category-tab:focus-visible,
+.build-add-btn:focus-visible,
+.repair-add-btn:focus-visible,
+.build-continue-btn:focus-visible,
+.repair-continue-btn:focus-visible {
+  outline: 3px solid var(--icon-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1150px) {
+  .build-layout,
+  .repair-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  }
+
+  .build-summary,
+  .repair-summary {
+    position: sticky;
+    top: 16px;
+    width: auto;
+    max-height: calc(100dvh - 32px);
+    margin-top: 0;
+    padding: 20px;
+  }
+
+  .build-services-grid,
+  .repair-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .build-layout,
+  .repair-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .build-services,
+  .repair-services {
+    order: 0;
+  }
+
+  .build-summary,
+  .repair-summary {
+    position: static;
+    order: 1;
+    width: 100%;
+    max-height: none;
+    margin-top: 0;
+  }
+
+  .build-services-grid,
+  .repair-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .build-layout,
+  .repair-layout {
+    gap: 14px;
+  }
+
+  .build-service-card,
+  .repair-service-card {
+    min-height: 205px;
+    padding: 12px;
+  }
+
+  .build-category-tabs,
+  .repair-category-tabs {
+    scroll-snap-type: x proximity;
+  }
+
+  .build-category-tab,
+  .repair-category-tab {
+    scroll-snap-align: start;
+  }
+
+  .build-summary,
+  .repair-summary {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .build-services-grid,
+  .repair-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .build-service-card,
+  .repair-service-card {
+    min-height: 180px;
+    padding: 14px;
+  }
+}
