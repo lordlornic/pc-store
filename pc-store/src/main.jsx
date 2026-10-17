@@ -19,6 +19,7 @@ import "./styles/favorites.css";
 import "./styles/build.css";
 import "./styles/repair.css";
 import "./styles/contact.css";
+import "./styles/checkout.css";
 import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")).render(

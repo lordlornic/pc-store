@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { FiCalendar, FiInfo, FiAlertTriangle, FiCheckCircle, FiX } from "react-icons/fi";
 import { cities } from "../data/cities";
 import { useServiceOrder } from "../context/useServiceOrder";
@@ -152,6 +153,12 @@ function ServicesSchedule() {
         </div>
       </div>
 
+      {items.length > 0 && city && (
+        <Link to="/checkout" className="schedule-checkout-link">
+          مراجعة تفاصيل العمل والدفع <span>←</span>
+        </Link>
+      )}
+
       <div className="calendar-container">
         <div className="calendar-controls">
           <button onClick={prevMonth} className="month-btn">الشهر السابق</button>
@@ -213,3 +220,4 @@ function ServicesSchedule() {
 }
 
 export default ServicesSchedule;
+
