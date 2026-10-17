@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { FiCalendar, FiInfo, FiAlertTriangle, FiCheckCircle, FiX } from "react-icons/fi";
+import { FiCalendar, FiInfo, FiAlertTriangle, FiCheckCircle, FiX, FiMapPin, FiPackage, FiTruck } from "react-icons/fi";
 import { cities } from "../data/cities";
 import { useServiceOrder } from "../context/useServiceOrder";
 import "../styles/schedule.css";
@@ -91,43 +91,48 @@ function ServicesSchedule() {
       const hijriDate = getHijriDate(d, currentDate.getMonth(), currentDate.getFullYear());
 
       days.push(
-        <div key={d} className={`calendar-day ${statusClass} ${details.offer ? 'has-offer' : ''}`}>
+        <button
+          key={d}
+          type="button"
+          className={`calendar-day ${statusClass} ${details.offer ? 'has-offer' : ''}`}
+          onClick={() => setSelectedDay({ day: d, dayName, hijriDate, ...details })}
+          disabled={details.isFull || details.isPast}
+          aria-pressed={selectedDay?.day === d}
+          aria-label={`${dayName} ${d} ${monthNames[currentDate.getMonth()]}، ${details.isFull ? "محجوز" : details.isPast ? "انتهى" : "متاح للمعاينة"}`}
+        >
 
-          <div className="day-card-header">
-            <div className="date-right">
+          <span className="day-card-header">
+            <span className="date-right">
               <span className="day-number">{d}</span>
               <span className="hijri-date">{hijriDate}</span>
-            </div>
+            </span>
 
-            <div className="day-left">
+            <span className="day-left">
               {details.offer && !details.isFull && !details.isPast && (
                 <span className="offer-badge">٪ عرض</span>
               )}
               <span className="inner-day-name">{dayName}</span>
-            </div>
-          </div>
+            </span>
+          </span>
 
-          {details.isFull && <div className="full-stamp">محجوز</div>}
+          {details.isFull && <span className="full-stamp">محجوز</span>}
 
           {!details.isFull && !details.isPast && (
-            <div className="day-card-bottom">
-              <div className="bookings-progress">
-                <div className="progress-bar" style={{width: `${(details.bookingsCount / 5) * 100}%`}}></div>
-                <div className="progress-text">
+            <span className="day-card-bottom">
+              <span className="bookings-progress">
+                <span className="progress-bar" style={{width: `${(details.bookingsCount / 5) * 100}%`}}></span>
+                <span className="progress-text">
                   <span>5</span>
                   <span>{details.bookingsCount}</span>
-                </div>
-              </div>
+                </span>
+              </span>
 
-              <button
-                className={`in-card-btn ${details.isClose ? 'quick-book' : 'normal-book'}`}
-                onClick={() => setSelectedDay({ day: d, dayName, hijriDate, ...details })}
-              >
+              <span className={`in-card-btn ${details.isClose ? 'quick-book' : 'normal-book'}`}>
                 {details.isClose ? "حجز سريع ⚡" : "حجز الموعد"}
-              </button>
-            </div>
+              </span>
+            </span>
           )}
-        </div>
+        </button>
       );
     }
     return days;
@@ -140,18 +145,32 @@ function ServicesSchedule() {
         <p>الحد الأقصى 5 حجوزات يومياً لضمان جودة وسرعة الخدمة.</p>
       </div>
 
-      <div className="detail-card urgent-card" role="status">
-        <FiInfo />
-        <span>هذا الجدول للمعاينة فقط؛ المواعيد والأعداد المعروضة تجريبية، ولا يتم تسجيل حجز فعلي أو تحصيل أي مبلغ.</span>
+      <div className="schedule-notice" role="status">
+        <span className="schedule-notice-icon"><FiInfo /></span>
+        <div><strong>معاينة الجدول</strong><p>الأيام والأعداد هنا تجريبية؛ لا يتم تسجيل موعد أو تحصيل أي مبلغ.</p></div>
+        <span className="schedule-demo-badge">تجريبي</span>
       </div>
 
-      <div className="detail-card info-card" aria-label="ملخص الطلب">
-        <div>
-          <strong>ملخص طلبك</strong>
-          <p>{items.length ? items.map((service) => service.title).join("، ") : "لم تختر خدمات بعد"}</p>
-          <p>المدينة: {selectedCity?.name || "لم تُحدد"} · الخدمات: {servicesTotal} ريال · النقل: {selectedCity ? `${selectedCity.shipping} ريال` : "يُحدد بعد اختيار المدينة"}</p>
+      <section className="schedule-order-summary" aria-label="ملخص الطلب">
+        <div className="schedule-order-heading">
+          <span className="schedule-order-icon"><FiPackage /></span>
+          <div><h2>ملخص طلبك</h2><p>{items.length ? `${items.length} خدمات مختارة` : "أضف خدمة لتظهر تفاصيل طلبك هنا"}</p></div>
         </div>
-      </div>
+        {items.length > 0 ? (
+          <>
+            <div className="schedule-service-list">{items.map((service) => <span key={service.key}>{service.title}</span>)}</div>
+            <div className="schedule-order-facts">
+              <div><FiMapPin /><span>المدينة</span><strong>{selectedCity?.name || "لم تُحدد"}</strong></div>
+              <div><FiTruck /><span>النقل والشحن</span><strong>{selectedCity ? (selectedCity.shipping === 0 ? "مجاني" : `${selectedCity.shipping} ريال`) : "يُحدد بعد اختيار المدينة"}</strong></div>
+              <div className="schedule-order-total"><span>الخدمات</span><strong>{servicesTotal} ريال</strong></div>
+            </div>
+            {!city && <p className="schedule-city-reminder">اختر مدينتك من صفحة الخدمة لعرض طريقة الاستلام ورسوم النقل.</p>}
+          </>
+        ) : (
+          <div className="schedule-empty-order"><p>ما فيه خدمات محددة حتى الآن.</p><Link to="/build">اختر خدمة تركيب</Link><Link to="/repair">اختر خدمة صيانة</Link></div>
+        )}
+        {items.length > 0 && city && <Link to="/checkout" className="schedule-checkout-link">مراجعة تفاصيل العمل والدفع <span>←</span></Link>}
+      </section>
 
       {items.length > 0 && city && (
         <Link to="/checkout" className="schedule-checkout-link">
@@ -174,7 +193,7 @@ function ServicesSchedule() {
       {selectedDay && (
         <div className="day-modal-overlay" onClick={() => setSelectedDay(null)}>
           <div className="day-modal" onClick={e => e.stopPropagation()}>
-            <button className="close-modal-btn" onClick={() => setSelectedDay(null)}><FiX /></button>
+            <button className="close-modal-btn" aria-label="إغلاق تفاصيل اليوم" onClick={() => setSelectedDay(null)}><FiX /></button>
 
             <h3>
               {selectedDay.dayName}، {selectedDay.day} {monthNames[currentDate.getMonth()]}
@@ -182,6 +201,7 @@ function ServicesSchedule() {
             </h3>
 
             <div className="modal-content-details">
+              <div className="schedule-modal-demo"><FiInfo /><span>تفاصيل هذا اليوم للمعاينة فقط، ولا يتم تأكيد موعد.</span></div>
               {selectedDay.offer && (
                 <div className="detail-card offer-card">
                   <FiCheckCircle /> {selectedDay.offer}
@@ -210,7 +230,7 @@ function ServicesSchedule() {
             </div>
 
             <button className="book-now-btn" type="button" disabled>
-              الحجز الفعلي غير متاح حاليًا
+              الموعد للمعاينة — الحجز غير متاح حاليًا
             </button>
           </div>
         </div>
