@@ -71,7 +71,10 @@
 /* ============ التخطيط العام ============ */
 
 .build-layout {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 20px;
 }
 
 .build-services {
@@ -236,11 +239,8 @@
 /* ============ صندوق الطلب — ثابت، وسط الشاشة رأسيًا، أطول وأعرض ============ */
 
 .build-summary {
-  position: fixed;
-  top: 50%;
-  left: 24px;
-  transform: translateY(-50%);
-
+  position: sticky;
+  top: 20px;
   width: 280px;
   padding: 26px;
 
@@ -380,6 +380,10 @@
 /* ============ الجوال ============ */
 
 @media (max-width: 1150px) {
+  .build-layout {
+    display: block;
+  }
+
   .build-summary {
     position: relative;
     top: auto;
@@ -427,3 +431,4 @@
     gap: 25px;
   }
 }
+
