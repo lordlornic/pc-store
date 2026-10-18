@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="فحص الشبكة والاتصال">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="177" r="132" fill="#f5f8fb"/>
+  <rect x="174" y="221" width="292" height="67" rx="20" fill="#253247" stroke="#d97706" stroke-width="8"/><circle cx="213" cy="254" r="7" fill="#f4a640"/><circle cx="238" cy="254" r="7" fill="#d97706"/><path d="M285 255h145" stroke="#dbe2ea" stroke-width="9" stroke-linecap="round"/>
+  <path d="M250 174a99 99 0 01140 0m-111 30a59 59 0 0182 0m-53 29a20 20 0 0124 0" fill="none" stroke="#253247" stroke-width="12" stroke-linecap="round"/><circle cx="320" cy="235" r="8" fill="#d97706"/><ellipse cx="320" cy="316" rx="170" ry="9" fill="#e9edf2"/>
+</svg>
+

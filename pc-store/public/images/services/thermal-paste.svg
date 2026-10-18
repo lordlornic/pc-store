@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="معجون حراري ومعالج">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="179" r="126" fill="#fff8ef"/>
+  <rect x="155" y="202" width="213" height="80" rx="15" fill="#253247" stroke="#d97706" stroke-width="7"/><rect x="185" y="222" width="153" height="39" rx="8" fill="#f8fafc"/><path d="M202 241h118" stroke="#d97706" stroke-width="9" stroke-linecap="round"/>
+  <path d="M417 72l71 37-93 152-70-39z" fill="#fff" stroke="#253247" stroke-width="8" stroke-linejoin="round"/><path d="M418 72l25-38 63 34-18 41z" fill="#f4a640" stroke="#253247" stroke-width="7" stroke-linejoin="round"/><path d="M327 222l61 35-21 35-61-35z" fill="#d97706"/><path d="M332 196l52 30" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="320" cy="315" rx="157" ry="9" fill="#e9edf2"/>
+</svg>
+

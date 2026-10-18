@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="تنظيم كيابل الكمبيوتر">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="178" r="130" fill="#f6f8fb"/>
+  <path d="M153 109c88 0 45 139 137 139s49-139 137-139m-274 56c88 0 45 139 137 139s49-139 137-139m-22-86c-88 0-45 139-137 139s-49-139-137-139" fill="none" stroke="#253247" stroke-width="16" stroke-linecap="round"/>
+  <path d="M157 108c88 0 45 139 137 139s49-139 137-139" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round"/><rect x="126" y="92" width="42" height="34" rx="8" fill="#f4a640"/><rect x="472" y="92" width="42" height="34" rx="8" fill="#f4a640"/><path d="M320 202v54m-17-17 17 17 17-17" fill="none" stroke="#d97706" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="325" rx="178" ry="9" fill="#e9edf2"/>
+</svg>
+

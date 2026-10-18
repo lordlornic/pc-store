@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="لوحة أم للكمبيوتر">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="180" r="132" fill="#f5f8fb"/>
+  <rect x="207" y="43" width="230" height="274" rx="22" fill="#253247" stroke="#d97706" stroke-width="8"/>
+  <rect x="257" y="93" width="86" height="84" rx="12" fill="#fff" stroke="#e5eaf0" stroke-width="7"/><rect x="275" y="111" width="50" height="48" rx="8" fill="#d97706"/>
+  <path d="M368 90h28v126h-28m-130 29h74v33m116-96h-49m-105-5h-28v74m82-148v-18m42 154v36" fill="none" stroke="#f4a640" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="228" cy="68" r="6" fill="#fff"/><circle cx="416" cy="68" r="6" fill="#fff"/><circle cx="228" cy="291" r="6" fill="#fff"/><circle cx="416" cy="291" r="6" fill="#fff"/><ellipse cx="320" cy="331" rx="125" ry="9" fill="#e9edf2"/>
+</svg>
+

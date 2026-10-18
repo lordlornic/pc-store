@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="ذاكرة رام">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="174" r="122" fill="#fff8ef"/>
+  <g transform="rotate(-7 320 180)"><rect x="132" y="120" width="376" height="122" rx="22" fill="#253247" stroke="#d97706" stroke-width="8"/><rect x="162" y="145" width="58" height="67" rx="9" fill="#f7f9fc"/><rect x="235" y="145" width="58" height="67" rx="9" fill="#f7f9fc"/><rect x="308" y="145" width="58" height="67" rx="9" fill="#f7f9fc"/><rect x="381" y="145" width="58" height="67" rx="9" fill="#f7f9fc"/><path d="M173 242v26m39-26v26m39-26v26m39-26v26m39-26v26m39-26v26m39-26v26m39-26v26m39-26v26" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/></g>
+  <ellipse cx="320" cy="306" rx="195" ry="10" fill="#e9edf2"/>
+</svg>
+

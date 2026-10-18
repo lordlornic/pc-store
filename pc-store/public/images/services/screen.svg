@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="شاشة كمبيوتر للتنظيف">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="154" r="131" fill="#fff8ef"/>
+  <rect x="148" y="53" width="344" height="207" rx="22" fill="#253247" stroke="#d97706" stroke-width="8"/><rect x="167" y="72" width="306" height="168" rx="13" fill="#f7f9fc"/><path d="M320 261v38m-74 10h148" stroke="#253247" stroke-width="14" stroke-linecap="round"/><path d="M207 174l62-45 48 29 59-48 51 38" fill="none" stroke="#d97706" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="201" r="6" fill="#253247"/><ellipse cx="320" cy="320" rx="153" ry="9" fill="#e9edf2"/>
+</svg>
+

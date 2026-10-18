@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="كرت شاشة">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="177" r="130" fill="#fff8ef"/>
+  <rect x="112" y="107" width="416" height="154" rx="24" fill="#253247" stroke="#d97706" stroke-width="8"/><rect x="129" y="125" width="368" height="118" rx="17" fill="#f7f9fc"/>
+  <circle cx="250" cy="184" r="48" fill="#fff" stroke="#253247" stroke-width="7"/><circle cx="250" cy="184" r="10" fill="#d97706"/><path d="M250 139q23 21 0 36m40 9q-30 12-40-0m0 45q-23-21 0-36m-40-9q30-12 40 0" fill="#e8edf3" stroke="#253247" stroke-width="4"/>
+  <circle cx="390" cy="184" r="48" fill="#fff" stroke="#253247" stroke-width="7"/><circle cx="390" cy="184" r="10" fill="#d97706"/><path d="M390 139q23 21 0 36m40 9q-30 12-40-0m0 45q-23-21 0-36m-40-9q30-12 40 0" fill="#e8edf3" stroke="#253247" stroke-width="4"/><path d="M180 261v24m33-24v24m33-24v24m33-24v24m33-24v24" stroke="#d97706" stroke-width="7"/><ellipse cx="320" cy="308" rx="205" ry="9" fill="#e9edf2"/>
+</svg>
+

@@ -5,7 +5,7 @@ import { cities } from "../data/cities";
 import { repairServices, repairCategories } from "../data/repairServices";
 import { bundleOffers } from "../data/buildServices";
 import { useServiceOrder } from "../context/useServiceOrder";
-import { getServiceImage, getServiceImageSet } from "../data/serviceImages";
+import { getServiceImage } from "../data/serviceImages";
 import "../styles/repair.css";
 
 function RepairBackground() {
@@ -165,8 +165,6 @@ function Repair() {
                     <div className="service-photo">
                       <img
                         src={getServiceImage("repair", service.id)}
-                        srcSet={getServiceImageSet("repair", service.id)}
-                        sizes="(max-width: 380px) 90vw, (max-width: 900px) 46vw, 30vw"
                         alt={service.title}
                         loading="lazy"
                         decoding="async"
@@ -304,3 +302,4 @@ function Repair() {
 }
 
 export default Repair;
+

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="وحدة تخزين SSD">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="177" r="129" fill="#fff8ef"/>
+  <g transform="rotate(-8 320 180)"><rect x="165" y="87" width="310" height="190" rx="25" fill="#253247" stroke="#d97706" stroke-width="8"/><rect x="195" y="115" width="250" height="134" rx="16" fill="#f7f9fc"/><rect x="218" y="138" width="91" height="87" rx="10" fill="#fff" stroke="#d9e0e8" stroke-width="6"/><path d="M333 151h84m-84 35h84m-84 35h60" stroke="#d97706" stroke-width="9" stroke-linecap="round"/><circle cx="184" cy="106" r="5" fill="#fff"/><circle cx="456" cy="258" r="5" fill="#fff"/></g>
+  <ellipse cx="320" cy="315" rx="165" ry="10" fill="#e9edf2"/>
+</svg>
+

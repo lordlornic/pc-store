@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="مزود طاقة">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="177" r="132" fill="#f6f8fb"/>
+  <rect x="175" y="82" width="290" height="202" rx="24" fill="#253247" stroke="#d97706" stroke-width="8"/><circle cx="300" cy="182" r="68" fill="#f8fafc"/><circle cx="300" cy="182" r="15" fill="#d97706"/>
+  <g stroke="#253247" stroke-width="10" stroke-linecap="round"><path d="M300 125v42m40-18-30 30m48 3h-42m22 40-30-30m-8 47v-42m-40 18 30-30m-48-3h42m-22-40 30 30"/></g>
+  <rect x="389" y="113" width="43" height="17" rx="8" fill="#f4a640"/><rect x="389" y="144" width="43" height="17" rx="8" fill="#64748b"/><path d="M387 198h48m-48 25h48" stroke="#64748b" stroke-width="8" stroke-linecap="round"/><ellipse cx="320" cy="308" rx="157" ry="10" fill="#e9edf2"/>
+</svg>
+

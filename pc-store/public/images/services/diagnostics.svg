@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="فحص وتشخيص مكونات الكمبيوتر">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="300" cy="172" r="124" fill="#f5f8fb"/>
+  <rect x="169" y="70" width="254" height="210" rx="24" fill="#253247" stroke="#d97706" stroke-width="8"/><rect x="205" y="106" width="91" height="82" rx="12" fill="#fff"/><path d="M220 148l19 17 40-43" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M317 117h70m-70 34h70m-70 35h50" stroke="#dbe2ea" stroke-width="9" stroke-linecap="round"/><path d="M230 221h130" stroke="#f4a640" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="425" cy="226" r="53" fill="#fff" stroke="#253247" stroke-width="12"/><path d="M464 266l41 41" stroke="#d97706" stroke-width="17" stroke-linecap="round"/><circle cx="425" cy="226" r="25" fill="#fff8ef" stroke="#d97706" stroke-width="7"/><ellipse cx="311" cy="319" rx="184" ry="9" fill="#e9edf2"/>
+</svg>
+

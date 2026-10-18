@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="معالج كمبيوتر">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="180" r="126" fill="#fff8ef"/>
+  <g stroke="#253247" stroke-width="10" stroke-linecap="round"><path d="M250 68v-25m47 25V35m47 33V43m47 25V35M250 292v25m47-25v33m47-33v25m47-25v33M188 130h-25m25 48h-33m33 48h-25m314-96h25m-25 48h33m-33 48h25"/></g>
+  <rect x="205" y="72" width="230" height="216" rx="28" fill="#27364a" stroke="#d97706" stroke-width="8"/><rect x="247" y="112" width="146" height="136" rx="16" fill="#fff" stroke="#e9edf2" stroke-width="8"/><path d="M285 178h70m-35-35v70" stroke="#d97706" stroke-width="13" stroke-linecap="round"/>
+  <ellipse cx="320" cy="309" rx="125" ry="10" fill="#e9edf2"/>
+</svg>
+

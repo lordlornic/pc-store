@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="أدوات تنظيف وصيانة الكمبيوتر">
+  <rect width="640" height="360" rx="24" fill="#fff"/><circle cx="320" cy="175" r="133" fill="#f5f8fb"/>
+  <g transform="rotate(-28 260 175)"><rect x="227" y="105" width="64" height="172" rx="27" fill="#253247"/><rect x="236" y="81" width="46" height="52" rx="15" fill="#f4a640"/><path d="M238 244h42" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+  <g transform="rotate(22 397 166)"><path d="M398 91v120" stroke="#253247" stroke-width="19" stroke-linecap="round"/><path d="M371 91h54m-48-15h42" stroke="#d97706" stroke-width="11" stroke-linecap="round"/><path d="M371 219l-18 29m34-29-7 33m25-33 7 33m9-33 18 29" stroke="#f4a640" stroke-width="8" stroke-linecap="round"/></g>
+  <path d="M164 123l8-12m310 125 9-11m-322 36-4 12m306-190 5 13" stroke="#d97706" stroke-width="7" stroke-linecap="round"/><ellipse cx="320" cy="319" rx="155" ry="9" fill="#e9edf2"/>
+</svg>
+

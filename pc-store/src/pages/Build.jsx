@@ -4,7 +4,7 @@ import CitySelector from "../components/CitySelector";
 import { cities } from "../data/cities";
 import { buildServices, buildCategories, bundleOffers } from "../data/buildServices";
 import { useServiceOrder } from "../context/useServiceOrder";
-import { getServiceImage, getServiceImageSet } from "../data/serviceImages";
+import { getServiceImage } from "../data/serviceImages";
 import "../styles/build.css";
 
 function BuildBackground() {
@@ -21,21 +21,26 @@ function BuildBackground() {
           viewBox="0 0 24 24"
           fill="none"
         >
-          <rect
-            x="7"
-            y="7"
-            width="10"
-            height="10"
-            rx="1.5"
-            stroke="var(--icon-color)"
-            strokeWidth="1.4"
-          />
-          <path
-            d="M9 2v3M13 2v3M15 2v3M9 19v3M13 19v3M15 19v3M2 9h3M2 13h3M2 15h3M19 9h3M19 13h3M19 15h3"
-            stroke="var(--icon-color)"
-            strokeWidth="1.3"
-            strokeLinecap="round"
-          />
+          {index % 4 === 0 ? (
+            <>
+              <rect x="7" y="7" width="10" height="10" rx="1.5" fill="var(--decor-fill)" stroke="var(--decor-border)" strokeWidth="1.4" />
+              <path d="M9 2v3m4-3v3m4-3v3M9 19v3m4-3v3m4-3v3M2 9h3m-3 4h3m-3 4h3m14-7h3m-3 4h3m-3 4h3" stroke="var(--decor-border)" strokeWidth="1.3" strokeLinecap="round" />
+            </>
+          ) : index % 4 === 1 ? (
+            <path d="M15.5 3.2a5 5 0 00-6.3 6.3L3 15.7a2.2 2.2 0 003.1 3.1l6.2-6.2a5 5 0 006.3-6.3l-3 3-3.2-3.2 3.1-2.9z" fill="var(--decor-fill)" stroke="var(--decor-border)" strokeWidth="1.4" strokeLinejoin="round" />
+          ) : index % 4 === 2 ? (
+            <>
+              <circle cx="12" cy="12" r="8.4" fill="var(--decor-fill)" stroke="var(--decor-border)" strokeWidth="1.3" />
+              <circle cx="12" cy="12" r="2" fill="var(--decor-border)" />
+              <path d="M12 4a4 4 0 013 5l-3 3-3-3a4 4 0 013-5zm8 8a4 4 0 01-5 3l-3-3 3-3a4 4 0 015 3zm-8 8a4 4 0 01-3-5l3-3 3 3a4 4 0 01-3 5zM4 12a4 4 0 015-3l3 3-3 3a4 4 0 01-5-3z" fill="var(--decor-fill)" stroke="var(--decor-border)" strokeWidth="1" />
+            </>
+          ) : (
+            <>
+              <rect x="4" y="6" width="16" height="12" rx="2" fill="var(--decor-fill)" stroke="var(--decor-border)" strokeWidth="1.3" />
+              <circle cx="9" cy="12" r="3" fill="none" stroke="var(--decor-border)" strokeWidth="1.2" />
+              <path d="M15 10h2m-2 4h2M7 18v2m5-2v2m5-2v2" stroke="var(--decor-border)" strokeWidth="1.2" strokeLinecap="round" />
+            </>
+          )}
         </svg>
       ))}
     </div>
@@ -127,8 +132,6 @@ function Build() {
                     <div className="service-photo">
                       <img
                         src={getServiceImage("build", service.id)}
-                        srcSet={getServiceImageSet("build", service.id)}
-                        sizes="(max-width: 380px) 90vw, (max-width: 900px) 46vw, 30vw"
                         alt={service.title}
                         loading="lazy"
                         decoding="async"
@@ -269,3 +272,4 @@ function Build() {
 }
 
 export default Build;
+
